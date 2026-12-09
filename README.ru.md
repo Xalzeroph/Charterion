@@ -2,13 +2,15 @@
 
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Chromium](https://img.shields.io/badge/Chromium-Manifest%20V3-4285F4.svg)](manifest.json)
-[![Version](https://img.shields.io/badge/version-0.5.0-2ea44f.svg)](manifest.json)
+[![Version](https://img.shields.io/badge/version-0.6.0-2ea44f.svg)](manifest.json)
 [![ChatGPT Web](https://img.shields.io/badge/target-ChatGPT%20Web-111111.svg)](https://chatgpt.com/)
-[![Latest Release](https://img.shields.io/github/v/release/Xalzeroph/Charterion?display_name=tag)](https://github.com/Xalzeroph/Charterion/releases/latest)
+[![Development releases](https://img.shields.io/badge/status-in%20development-orange.svg)](https://github.com/Xalzeroph/Charterion/releases)
 
 <!-- readme-i18n:navigation:start -->
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <strong>Русский</strong></p>
 <!-- readme-i18n:navigation:end -->
+
+> **Статус разработки:** Charterion активно развивается. Функции, интерфейсы и процедуры установки могут изменяться. Публичные выпуски являются сборками для разработки, а не стабильными версиями.
 
 **Локальный engineering control plane, который превращает несколько разговоров ChatGPT Web в устойчивую ролевую организацию Agents.**
 
@@ -26,7 +28,7 @@ GAM спроектирован скорее как небольшая софтв
 <!-- readme-section:quick-start -->
 ## Быстрый старт
 
-Для повседневной работы начните с [последнего выпуска](https://github.com/Xalzeroph/Charterion/releases/latest) и руководства по развёртыванию. Собирайте из исходного кода при разработке или оценке изменений.
+Для повседневной работы начните с [последнего выпуска](https://github.com/Xalzeroph/Charterion/releases) и руководства по развёртыванию. Собирайте из исходного кода при разработке или оценке изменений.
 
 Текущий deployment path Native Messaging в первую очередь ориентирован на Windows.
 

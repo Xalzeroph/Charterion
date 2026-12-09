@@ -2,13 +2,15 @@
 
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Chromium](https://img.shields.io/badge/Chromium-Manifest%20V3-4285F4.svg)](manifest.json)
-[![Version](https://img.shields.io/badge/version-0.5.0-2ea44f.svg)](manifest.json)
+[![Version](https://img.shields.io/badge/version-0.6.0-2ea44f.svg)](manifest.json)
 [![ChatGPT Web](https://img.shields.io/badge/target-ChatGPT%20Web-111111.svg)](https://chatgpt.com/)
-[![Latest Release](https://img.shields.io/github/v/release/Xalzeroph/Charterion?display_name=tag)](https://github.com/Xalzeroph/Charterion/releases/latest)
+[![Development releases](https://img.shields.io/badge/status-in%20development-orange.svg)](https://github.com/Xalzeroph/Charterion/releases)
 
 <!-- readme-i18n:navigation:start -->
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <strong>繁體中文</strong> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ru.md">Русский</a></p>
 <!-- readme-i18n:navigation:end -->
+
+> **開發狀態：** Charterion 仍在積極開發中，功能、介面與安裝流程仍會調整。目前發行版屬於開發版本，尚非正式穩定版。
 
 **一個本地優先的工程控制平面，把多個 ChatGPT Web 對話組織成持久、基於角色的 Agent 團隊。**
 
@@ -26,7 +28,7 @@ GAM 的目標更接近小型軟體公司，而不是 tab 自動化器：Worker �
 <!-- readme-section:quick-start -->
 ## 快速開始
 
-日常使用請從[最新發行版](https://github.com/Xalzeroph/Charterion/releases/latest)開始，並參照部署指南。開發或評估程式碼變更時再從原始碼建置。
+日常使用請從[最新發行版](https://github.com/Xalzeroph/Charterion/releases)開始，並參照部署指南。開發或評估程式碼變更時再從原始碼建置。
 
 目前 Native Messaging 部署路徑以 Windows 為主。
 

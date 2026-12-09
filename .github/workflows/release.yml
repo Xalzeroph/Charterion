@@ -31,4 +31,4 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$env:GITHUB_REF_NAME" release/*.zip release/*.sha256 --title "Charterion $env:GITHUB_REF_NAME" --generate-notes
+        run: gh release create "$env:GITHUB_REF_NAME" release/*.zip release/*.sha256 --title "Charterion $env:GITHUB_REF_NAME" --generate-notes --prerelease

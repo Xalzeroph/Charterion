@@ -2,13 +2,15 @@
 
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Chromium](https://img.shields.io/badge/Chromium-Manifest%20V3-4285F4.svg)](manifest.json)
-[![Version](https://img.shields.io/badge/version-0.5.0-2ea44f.svg)](manifest.json)
+[![Version](https://img.shields.io/badge/version-0.6.0-2ea44f.svg)](manifest.json)
 [![ChatGPT Web](https://img.shields.io/badge/target-ChatGPT%20Web-111111.svg)](https://chatgpt.com/)
-[![Latest Release](https://img.shields.io/github/v/release/Xalzeroph/Charterion?display_name=tag)](https://github.com/Xalzeroph/Charterion/releases/latest)
+[![Development releases](https://img.shields.io/badge/status-in%20development-orange.svg)](https://github.com/Xalzeroph/Charterion/releases)
 
 <!-- readme-i18n:navigation:start -->
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <strong>Português (Brasil)</strong> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ru.md">Русский</a></p>
 <!-- readme-i18n:navigation:end -->
+
+> **Estado de desenvolvimento:** Charterion está em desenvolvimento ativo. Funcionalidades, interfaces e procedimentos de instalação podem mudar. As versões publicadas são compilações de desenvolvimento, não versões estáveis.
 
 **Um control plane de engenharia local-first que transforma várias conversas do ChatGPT Web em uma organização de Agents persistente e orientada por papéis.**
 
@@ -26,7 +28,7 @@ O GAM foi projetado para funcionar como uma pequena empresa de software: Workers
 <!-- readme-section:quick-start -->
 ## Início rápido
 
-Para o uso diário, comece pela [versão mais recente](https://github.com/Xalzeroph/Charterion/releases/latest) e siga o guia de implantação. Compile a partir do código-fonte para desenvolver ou avaliar alterações.
+Para o uso diário, comece pela [versão mais recente](https://github.com/Xalzeroph/Charterion/releases) e siga o guia de implantação. Compile a partir do código-fonte para desenvolver ou avaliar alterações.
 
 O deployment path atual de Native Messaging é voltado principalmente ao Windows.
 

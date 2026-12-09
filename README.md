@@ -2,13 +2,15 @@
 
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Chromium](https://img.shields.io/badge/Chromium-Manifest%20V3-4285F4.svg)](manifest.json)
-[![Version](https://img.shields.io/badge/version-0.5.0-2ea44f.svg)](manifest.json)
+[![Version](https://img.shields.io/badge/version-0.6.0-2ea44f.svg)](manifest.json)
 [![ChatGPT Web](https://img.shields.io/badge/target-ChatGPT%20Web-111111.svg)](https://chatgpt.com/)
-[![Latest Release](https://img.shields.io/github/v/release/Xalzeroph/Charterion?display_name=tag)](https://github.com/Xalzeroph/Charterion/releases/latest)
+[![Development releases](https://img.shields.io/badge/status-in%20development-orange.svg)](https://github.com/Xalzeroph/Charterion/releases)
 
 <!-- readme-i18n:navigation:start -->
 <p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ru.md">Русский</a></p>
 <!-- readme-i18n:navigation:end -->
+
+> **Development status:** Charterion is under active development. Features, interfaces, and installation procedures may change. Releases are development builds, not production-stable versions.
 
 **A local-first engineering control plane that turns multiple ChatGPT Web conversations into a durable, role-based Agent organization.**
 
@@ -26,7 +28,7 @@ GAM is designed to behave more like a small software company than a tab automato
 <!-- readme-section:quick-start -->
 ## Quick start
 
-For day-to-day use, start with the [latest release](https://github.com/Xalzeroph/Charterion/releases/latest) and follow the deployment guide. Build from source when developing or evaluating changes.
+For day-to-day use, start with the [latest release](https://github.com/Xalzeroph/Charterion/releases) and follow the deployment guide. Build from source when developing or evaluating changes.
 
 #### Requirements
 
@@ -35,7 +37,7 @@ For day-to-day use, start with the [latest release](https://github.com/Xalzeroph
 - Chrome or Microsoft Edge (Chromium)
 - .NET 9 SDK/runtime only when building the Native Host from source
 
-#### Build and verify
+#### Install from source
 
 ```powershell
 corepack pnpm install --frozen-lockfile
