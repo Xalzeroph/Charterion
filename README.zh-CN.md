@@ -1,4 +1,4 @@
-# Charterion: Open-Source Multi-Agent Engineering Control Plane for ChatGPT Web Agents
+# Charterion
 
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Chromium](https://img.shields.io/badge/Chromium-Manifest%20V3-4285F4.svg)](manifest.json)
@@ -22,6 +22,36 @@
 Charterion把多个 **ChatGPT Web 对话**组织成具有持久身份、岗位分工和工程权限边界的 Agent 团队，并由本地确定性的 GAM Kernel 管理项目、Git、租约、能力令牌、证据、审查和恢复状态。
 
 浏览器标签页只是可替换的运行载体，不是 Agent 的真实身份。GAM 的目标不是“批量操控网页”，而是把多个 GPT Worker 管理成一个小型软件工程组织。
+
+<!-- readme-section:quick-start -->
+## 快速开始
+
+日常使用请从[最新发行版](https://github.com/Xalzeroph/Charterion/releases/latest)开始，并参照部署指南。开发或评估代码修改时再从源码构建。
+
+#### 环境要求
+
+- Windows 10/11（当前 Native Messaging 部署路径）
+- Node.js 22.22.2+
+- Chrome 或 Microsoft Edge（Chromium）
+- 仅从源码构建 Native Host 时需要 .NET 9 SDK/runtime
+
+```powershell
+corepack pnpm install --frozen-lockfile
+corepack pnpm run setup:windows
+```
+
+#### 常用命令
+
+```powershell
+GAM.cmd status --json
+GAM.cmd start --json
+GAM.cmd open "My Project" --json
+GAM.cmd doctor --json
+```
+
+GAM 使用独立 Chromium profile。用户只在官方 `chatgpt.com` 页面正常登录；GAM 不保存密码、MFA secret、cookie 或账号 token，也不需要 OpenAI API key。
+
+For the complete local, source, release, and Remote Desktop Commander deployment procedure, see [Deployment Guide](https://github.com/Xalzeroph/Charterion/blob/main/docs/DEPLOYMENT.md).
 
 <!-- readme-section:capabilities -->
 ## 核心能力
@@ -136,35 +166,6 @@ GAM 支持 **Parent → 隔离 Candidate → Evidence-Gated Promotion** 架构�
 
 Parent 与 Candidate 的 repo、`GAM_HOME`、SQLite database、named pipe、browser profile 必须互相独立。Candidate 不能自我批准；Promotion Authority 要求 exact candidate/parent SHA 与独立 evidence，支持 replay/crash convergence，并在拒绝后保留 Candidate 源码和证据用于检查。
 
-<!-- readme-section:quick-start -->
-## 快速开始
-
-#### 环境要求
-
-- Windows 10/11（当前 Native Messaging 部署路径）
-- Node.js 22+
-- Chrome 或 Microsoft Edge（Chromium）
-- 仅从源码构建 Native Host 时需要 .NET 9 SDK/runtime
-
-```powershell
-npm install
-npm run verify:full
-npm run setup:windows
-```
-
-#### 常用命令
-
-```powershell
-GAM.cmd status --json
-GAM.cmd start --json
-GAM.cmd open "My Project" --json
-GAM.cmd doctor --json
-```
-
-GAM 使用独立 Chromium profile。用户只在官方 `chatgpt.com` 页面正常登录；GAM 不保存密码、MFA secret、cookie 或账号 token，也不需要 OpenAI API key。
-
-For the complete local, source, release, and Remote Desktop Commander deployment procedure, see [Deployment Guide](https://github.com/Xalzeroph/Charterion/blob/main/docs/DEPLOYMENT.md).
-
 <!-- readme-section:security -->
 ## 安全边界
 
@@ -181,13 +182,13 @@ For the complete local, source, release, and Remote Desktop Commander deployment
 ## 开发与验证
 
 ```powershell
-npm run check
-npm run check:control
-npm run check:architecture
-npm test
-npm run test:faults
-npm run verify
-npm run verify:full
+corepack pnpm run check
+corepack pnpm run check:control
+corepack pnpm run check:architecture
+corepack pnpm test
+corepack pnpm run test:faults
+corepack pnpm run verify
+corepack pnpm run verify:full
 ```
 
 <!-- readme-section:repository-layout -->

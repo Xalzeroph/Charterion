@@ -3,6 +3,7 @@
   "source_locale": "en",
   "section_ids": [
     "overview",
+    "quick-start",
     "capabilities",
     "architecture",
     "core-concepts",
@@ -11,7 +12,6 @@
     "parallelism",
     "browser-lifecycle",
     "self-hosting",
-    "quick-start",
     "security",
     "development",
     "repository-layout",
@@ -24,7 +24,7 @@
     "code_blocks": "byte-identical-across-locales",
     "relative_link_targets": "identical-excluding-language-navigation",
     "canonical_project_name": "Charterion",
-    "canonical_project_title": "Charterion: Open-Source Multi-Agent Engineering Control Plane for ChatGPT Web Agents",
+    "canonical_project_title": "Charterion",
     "license": "Apache-2.0"
   }
 }

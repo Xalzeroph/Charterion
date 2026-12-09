@@ -9,9 +9,9 @@
     "check:native-rpc-contract": "node scripts/generate-native-rpc-contract.mjs --check && node scripts/check-native-rpc-routing.mjs",
     "sync:version-metadata": "node scripts/sync-version-metadata.mjs",
     "check:version-metadata": "node scripts/sync-version-metadata.mjs --check",
-    "version": "npm run sync:version-metadata",
-    "build": "npm run generate:native-rpc-contract && node scripts/build.mjs",
-    "check": "npm run check:native-rpc-contract && npm run check:version-metadata && tsc --noEmit",
+    "version": "corepack pnpm run sync:version-metadata",
+    "build": "corepack pnpm run generate:native-rpc-contract && node scripts/build.mjs",
+    "check": "corepack pnpm run check:native-rpc-contract && corepack pnpm run check:version-metadata && tsc --noEmit",
     "test": "vitest run --pool=forks --fileParallelism=false",
     "check:assets": "node scripts/check-assets.mjs",
     "check:architecture": "node scripts/check-layer-boundaries.mjs && node scripts/check-architecture.mjs",
@@ -20,8 +20,8 @@
     "check:control": "tsc -p tsconfig.control.json --noEmit",
     "test:control": "vitest run control/tests",
     "test:faults": "vitest run tests/faultMatrix.test.ts tests/recovery.test.ts tests/contentRuntimeFence.test.ts tests/tabOperationQueue.test.ts tests/coalescingRunner.test.ts control/tests/controlPlane.test.ts --pool=forks --fileParallelism=false",
-    "verify": "npm run check && npm run check:control && npm run check:assets && npm run check:readme-i18n && npm run check:deployment-docs && npm run check:architecture && npm run check:workflow-pinning && npm run test && npm run test:faults && npm run build && npm run check:dist && npm run build:control",
-    "release": "npm run sync:version-metadata && npm run verify:full && npm run check:readme-i18n:release && node scripts/package-release.mjs && node scripts/package-runtime.mjs",
+    "verify": "corepack pnpm run check && corepack pnpm run check:control && corepack pnpm run check:assets && corepack pnpm run check:readme-i18n && corepack pnpm run check:deployment-docs && corepack pnpm run check:architecture && corepack pnpm run check:workflow-pinning && corepack pnpm run test && corepack pnpm run test:faults && corepack pnpm run build && corepack pnpm run check:dist && corepack pnpm run build:control",
+    "release": "corepack pnpm run sync:version-metadata && corepack pnpm run verify:full && corepack pnpm run check:readme-i18n:release && node scripts/package-release.mjs && node scripts/package-runtime.mjs",
     "build:control": "node scripts/build-control.mjs",
     "gamd": "node dist-control/gamd.cjs",
     "gamctl": "node dist-control/gamctl.cjs",
@@ -29,17 +29,17 @@
     "gam:start": "node dist-control/gam.cjs start",
     "gam:status": "node dist-control/gam.cjs status",
     "gam:doctor": "node dist-control/gam.cjs doctor",
-    "build:native": "npm run generate:native-rpc-contract && dotnet build native-host/GamNativeHost/GamNativeHost.csproj -c Release",
-    "publish:native": "npm run generate:native-rpc-contract && node scripts/publish-native.mjs",
+    "build:native": "corepack pnpm run generate:native-rpc-contract && dotnet build native-host/GamNativeHost/GamNativeHost.csproj -c Release",
+    "publish:native": "corepack pnpm run generate:native-rpc-contract && node scripts/publish-native.mjs",
     "setup:windows": "powershell -ExecutionPolicy Bypass -File scripts/setup-windows.ps1",
-    "smoke:control": "npm run build:control && node scripts/smoke-control.mjs",
-    "smoke:evidence": "npm run build:control && node scripts/smoke-evidence.mjs",
-    "smoke:change-request": "npm run build:control && node scripts/smoke-change-request.mjs",
-    "smoke:fleet": "npm run build:control && node scripts/smoke-fleet.mjs",
-    "smoke:native": "npm run build:control && npm run publish:native && node scripts/smoke-native-host.mjs",
+    "smoke:control": "corepack pnpm run build:control && node scripts/smoke-control.mjs",
+    "smoke:evidence": "corepack pnpm run build:control && node scripts/smoke-evidence.mjs",
+    "smoke:change-request": "corepack pnpm run build:control && node scripts/smoke-change-request.mjs",
+    "smoke:fleet": "corepack pnpm run build:control && node scripts/smoke-fleet.mjs",
+    "smoke:native": "corepack pnpm run build:control && corepack pnpm run publish:native && node scripts/smoke-native-host.mjs",
     "smoke:runtime-install": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/smoke-runtime-install.ps1",
-    "smoke:launcher": "npm run build:control && node scripts/smoke-launcher.mjs",
-    "verify:full": "npm run verify && npm run publish:native && node scripts/smoke-control.mjs && node scripts/smoke-evidence.mjs && node scripts/smoke-self-hosting.mjs && node scripts/smoke-change-request.mjs && node scripts/smoke-fleet.mjs && node scripts/smoke-native-host.mjs && npm run smoke:runtime-install && node scripts/smoke-launcher.mjs",
+    "smoke:launcher": "corepack pnpm run build:control && node scripts/smoke-launcher.mjs",
+    "verify:full": "corepack pnpm run verify && corepack pnpm run publish:native && node scripts/smoke-control.mjs && node scripts/smoke-evidence.mjs && node scripts/smoke-self-hosting.mjs && node scripts/smoke-change-request.mjs && node scripts/smoke-fleet.mjs && node scripts/smoke-native-host.mjs && corepack pnpm run smoke:runtime-install && node scripts/smoke-launcher.mjs",
     "package:runtime": "node scripts/package-runtime.mjs",
     "readme:i18n:sync": "node scripts/readme-i18n.mjs sync-navigation",
     "readme:i18n:status": "node scripts/readme-i18n.mjs status",
@@ -47,7 +47,7 @@
     "check:deployment-docs": "node scripts/check-deployment-docs.mjs",
     "check:readme-i18n:release": "node scripts/check-readme-i18n.mjs --release",
     "third-party-notices": "node scripts/generate_third_party_notices.mjs",
-    "smoke:self-hosting": "npm run build:control && node scripts/smoke-self-hosting.mjs"
+    "smoke:self-hosting": "corepack pnpm run build:control && node scripts/smoke-self-hosting.mjs"
   },
   "devDependencies": {
     "@types/chrome": "^0.2.8",
@@ -57,5 +57,16 @@
     "jsdom": "^30.0.1",
     "typescript": "^7.0.2",
     "vitest": "^5.0.0"
+  },
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "22.22.2",
+      "onFail": "download"
+    }
   }
 }

@@ -1,4 +1,4 @@
-# Charterion: Open-Source Multi-Agent Engineering Control Plane for ChatGPT Web Agents
+# Charterion
 
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Chromium](https://img.shields.io/badge/Chromium-Manifest%20V3-4285F4.svg)](manifest.json)
@@ -22,6 +22,34 @@
 Charterion는 여러 ChatGPT Web 대화를 지속적인 engineering Worker로 관리하고, 로컬 deterministic Kernel이 Agent identity, Project, Git, lease, capability, evidence, review, recovery state를 보존합니다. 브라우저 tab은 교체 가능한 runtime surface이며 Agent의 Source of Truth가 아닙니다.
 
 GAM은 단순한 tab 자동화 도구보다 작은 소프트웨어 회사에 가깝게 동작하도록 설계되었습니다. Worker는 격리된 scope에서 작업하고 Supervisor는 exact evidence를 검토하며 Kernel이 authority boundary를 강제합니다.
+
+<!-- readme-section:quick-start -->
+## 빠른 시작
+
+일상적인 사용은 [최신 릴리스](https://github.com/Xalzeroph/Charterion/releases/latest)와 배포 가이드에서 시작하세요. 개발하거나 변경 사항을 평가할 때는 소스에서 빌드합니다.
+
+현재 Native Messaging deployment path는 Windows를 주 대상으로 합니다.
+
+- Windows 10/11
+- Node.js 22.22.2+
+- Chrome 또는 Microsoft Edge(Chromium)
+- .NET 9 SDK/runtime(Native Host를 source build할 때만 필요)
+
+```powershell
+corepack pnpm install --frozen-lockfile
+corepack pnpm run setup:windows
+```
+
+```powershell
+GAM.cmd status --json
+GAM.cmd start --json
+GAM.cmd open "My Project" --json
+GAM.cmd doctor --json
+```
+
+`GAM.cmd`는 전용 Chromium profile을 사용하고 local Kernel을 idempotent하게 시작합니다. 사용자는 공식 `chatgpt.com`에 직접 로그인하며 GAM은 password, MFA secret, cookie, account token을 저장하지 않고 OpenAI API key도 필요하지 않습니다.
+
+For the complete local, source, release, and Remote Desktop Commander deployment procedure, see [Deployment Guide](https://github.com/Xalzeroph/Charterion/blob/main/docs/DEPLOYMENT.md).
 
 <!-- readme-section:capabilities -->
 ## 핵심 기능
@@ -136,33 +164,6 @@ GAM은 Parent → isolated Candidate → evidence-gated promotion 구조를 지�
 
 Candidate는 self-approve할 수 없고 promotion은 exact parent/candidate SHA와 독립 evidence를 요구하며 reject-preserve 및 replay/crash convergence를 유지합니다.
 
-<!-- readme-section:quick-start -->
-## 빠른 시작
-
-현재 Native Messaging deployment path는 Windows를 주 대상으로 합니다.
-
-- Windows 10/11
-- Node.js 22+
-- Chrome 또는 Microsoft Edge(Chromium)
-- .NET 9 SDK/runtime(Native Host를 source build할 때만 필요)
-
-```powershell
-npm install
-npm run verify:full
-npm run setup:windows
-```
-
-```powershell
-GAM.cmd status --json
-GAM.cmd start --json
-GAM.cmd open "My Project" --json
-GAM.cmd doctor --json
-```
-
-`GAM.cmd`는 전용 Chromium profile을 사용하고 local Kernel을 idempotent하게 시작합니다. 사용자는 공식 `chatgpt.com`에 직접 로그인하며 GAM은 password, MFA secret, cookie, account token을 저장하지 않고 OpenAI API key도 필요하지 않습니다.
-
-For the complete local, source, release, and Remote Desktop Commander deployment procedure, see [Deployment Guide](https://github.com/Xalzeroph/Charterion/blob/main/docs/DEPLOYMENT.md).
-
 <!-- readme-section:security -->
 ## 보안 경계
 
@@ -181,13 +182,13 @@ For the complete local, source, release, and Remote Desktop Commander deployment
 변경은 type check, architecture, unit/fault, smoke gate를 통과해야 하며 release 시 README i18n release gate가 추가됩니다.
 
 ```powershell
-npm run check
-npm run check:control
-npm run check:architecture
-npm test
-npm run test:faults
-npm run verify
-npm run verify:full
+corepack pnpm run check
+corepack pnpm run check:control
+corepack pnpm run check:architecture
+corepack pnpm test
+corepack pnpm run test:faults
+corepack pnpm run verify
+corepack pnpm run verify:full
 ```
 
 <!-- readme-section:repository-layout -->

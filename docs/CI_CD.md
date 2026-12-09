@@ -7,7 +7,7 @@ same repository gates that define local correctness pass in automation.
 
 Every pull request runs in parallel:
 
-- `quality` on Ubuntu with locked npm installation, TypeScript, architecture,
+- `quality` on Ubuntu with locked corepack pnpm installation, TypeScript, architecture,
   deterministic verification, and production dependency audit.
 - `windows-runtime` on Windows with Node 22, .NET 9, Native Host publishing,
   runtime installation, launcher, fleet, evidence, and self-hosting smoke tests.
@@ -26,7 +26,7 @@ Updates still have to pass the same repository gates.
 ## Releases
 
 A release is created only by pushing a tag exactly matching `package.json`, such as
-`v0.5.0`. The Windows release job runs `npm run release`, which includes the complete
+`v0.5.0`. The Windows release job runs `corepack pnpm run release`, which includes the complete
 verification suite, Native Host publication, README release validation, and both
 extension and Windows runtime archives. Archives receive SHA-256 evidence, GitHub
 artifact provenance, and are attached to the GitHub Release.

@@ -13,10 +13,10 @@ $nodeVersion = (& node -p "process.versions.node").Trim()
 $nodeMajor = [int]($nodeVersion.Split('.')[0])
 if ($nodeMajor -lt 22) { throw "Node.js 22+ is required; found $nodeVersion" }
 if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) { throw '.NET 9 SDK/runtime is required for the Native Host build.' }
-if (-not (Test-Path (Join-Path $Repo 'node_modules'))) { npm install; if ($LASTEXITCODE) { exit $LASTEXITCODE } }
-if (-not $SkipVerify) { npm run verify; if ($LASTEXITCODE) { exit $LASTEXITCODE } }
-else { npm run build:control; if ($LASTEXITCODE) { exit $LASTEXITCODE } }
-npm run publish:native
+if (-not (Test-Path (Join-Path $Repo 'node_modules'))) { corepack pnpm install --frozen-lockfile; if ($LASTEXITCODE) { exit $LASTEXITCODE } }
+if (-not $SkipVerify) { corepack pnpm run verify; if ($LASTEXITCODE) { exit $LASTEXITCODE } }
+else { corepack pnpm run build:control; if ($LASTEXITCODE) { exit $LASTEXITCODE } }
+corepack pnpm run publish:native
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 if (-not $ExtensionId) { $ExtensionId = (& node scripts/extension-id.mjs).Trim() }
 if ($ExtensionId -notmatch '^[a-p]{32}$') { throw "Computed extension id is invalid: $ExtensionId" }

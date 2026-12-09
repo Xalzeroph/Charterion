@@ -1,4 +1,4 @@
-# Charterion: Open-Source Multi-Agent Engineering Control Plane for ChatGPT Web Agents
+# Charterion
 
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Chromium](https://img.shields.io/badge/Chromium-Manifest%20V3-4285F4.svg)](manifest.json)
@@ -22,6 +22,34 @@
 Charterion gerencia várias conversas do ChatGPT Web como engineering Workers persistentes. Um deterministic Kernel local mantém Agent identity, projetos, Git, leases, capabilities, evidence, reviews e recovery state. Tabs do navegador são runtime surfaces substituíveis, não a Source of Truth do Agent.
 
 O GAM foi projetado para funcionar como uma pequena empresa de software: Workers operam em scopes isolados, Supervisors revisam exact evidence e o Kernel impõe os authority boundaries.
+
+<!-- readme-section:quick-start -->
+## Início rápido
+
+Para o uso diário, comece pela [versão mais recente](https://github.com/Xalzeroph/Charterion/releases/latest) e siga o guia de implantação. Compile a partir do código-fonte para desenvolver ou avaliar alterações.
+
+O deployment path atual de Native Messaging é voltado principalmente ao Windows.
+
+- Windows 10/11
+- Node.js 22.22.2+
+- Chrome ou Microsoft Edge (Chromium)
+- .NET 9 SDK/runtime somente ao compilar Native Host a partir do source
+
+```powershell
+corepack pnpm install --frozen-lockfile
+corepack pnpm run setup:windows
+```
+
+```powershell
+GAM.cmd status --json
+GAM.cmd start --json
+GAM.cmd open "My Project" --json
+GAM.cmd doctor --json
+```
+
+`GAM.cmd` usa um Chromium profile dedicado e inicia o local Kernel de forma idempotente. O usuário entra diretamente em `chatgpt.com`; GAM não armazena password, MFA secret, cookie nem account token e não precisa de OpenAI API key.
+
+For the complete local, source, release, and Remote Desktop Commander deployment procedure, see [Deployment Guide](https://github.com/Xalzeroph/Charterion/blob/main/docs/DEPLOYMENT.md).
 
 <!-- readme-section:capabilities -->
 ## Principais capacidades
@@ -136,33 +164,6 @@ O GAM suporta Parent → isolated Candidate → evidence-gated promotion. Repo, 
 
 Candidate não pode self-approve. Promotion exige exact parent/candidate SHA e evidence independente, mantendo reject-preserve e replay/crash convergence.
 
-<!-- readme-section:quick-start -->
-## Início rápido
-
-O deployment path atual de Native Messaging é voltado principalmente ao Windows.
-
-- Windows 10/11
-- Node.js 22+
-- Chrome ou Microsoft Edge (Chromium)
-- .NET 9 SDK/runtime somente ao compilar Native Host a partir do source
-
-```powershell
-npm install
-npm run verify:full
-npm run setup:windows
-```
-
-```powershell
-GAM.cmd status --json
-GAM.cmd start --json
-GAM.cmd open "My Project" --json
-GAM.cmd doctor --json
-```
-
-`GAM.cmd` usa um Chromium profile dedicado e inicia o local Kernel de forma idempotente. O usuário entra diretamente em `chatgpt.com`; GAM não armazena password, MFA secret, cookie nem account token e não precisa de OpenAI API key.
-
-For the complete local, source, release, and Remote Desktop Commander deployment procedure, see [Deployment Guide](https://github.com/Xalzeroph/Charterion/blob/main/docs/DEPLOYMENT.md).
-
 <!-- readme-section:security -->
 ## Limites de segurança
 
@@ -181,13 +182,13 @@ For the complete local, source, release, and Remote Desktop Commander deployment
 Mudanças devem passar type check, architecture, unit/fault e smoke gates; releases também exigem README i18n release gate.
 
 ```powershell
-npm run check
-npm run check:control
-npm run check:architecture
-npm test
-npm run test:faults
-npm run verify
-npm run verify:full
+corepack pnpm run check
+corepack pnpm run check:control
+corepack pnpm run check:architecture
+corepack pnpm test
+corepack pnpm run test:faults
+corepack pnpm run verify
+corepack pnpm run verify:full
 ```
 
 <!-- readme-section:repository-layout -->

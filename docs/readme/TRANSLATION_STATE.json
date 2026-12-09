@@ -1,9 +1,10 @@
 {
   "schema": "charterion.readme-translation-state.v1",
   "source_locale": "en",
-  "source_digest": "31341ee172ff1a8fdde8ceaf5ac299f5003d95560b40cac3ff8dde6fb016b9bc",
+  "source_digest": "737eb99709dc4a9601faebee52ba88cd31cb65be3462031cf4d63b8dd772c3bf",
   "source_sections": {
     "overview": "40bad3f156d11a681da06cfc69ab57623bc766f87a8966927207e3d7193fb375",
+    "quick-start": "d2d39ad31aeab3faf38d102ba4756c6ce3dd3c1c099f1f11d66666ea8801c10b",
     "capabilities": "978d1de0e3d34358c7e2b59765d2cdeb3dd41524075ba3d229daa8541dd56a6f",
     "architecture": "c9a75caf6ae2521b214f1ed787084c21c90a147109b9c41bf032de1d9126716b",
     "core-concepts": "4bcbb6c3cb17bc5a701c5f40dd2ba6de16783b8770de4f35e361c2dde49f6c33",
@@ -12,9 +13,8 @@
     "parallelism": "d83fe5399e9dd24a2a7160c3a5adc521e0f4136dec6e39896bae8ba6fcff1b6e",
     "browser-lifecycle": "3b0a4d42ddba91d7a00fa2eb3728ef16128a5d030d01b5f44aa996bc754dc484",
     "self-hosting": "ac640a39ec54b248a8a1adbff4d8707abe06d5584e006c6334c1d96d6aab079d",
-    "quick-start": "29e90a6e1ce1bf7577c7d98e8e721e4c23892619ea77fbd1e30ca7e4608b5427",
     "security": "a1dfd3aa48dff50c20aa5fb4eabfd0be9a1a7e7e7b40e77cbef49eeb780d5387",
-    "development": "5c9abc7c13023cbea9ab0d7b397aade3b238970761fbf09fc3ddf8212a4e9fe5",
+    "development": "a53f7b183b5c61603e18f930c80c7fa50138346961cbe17f64652322576276f8",
     "repository-layout": "c6ed62fcf9fa2489383d7bf944d940169d636baa62933b931a5e9d7cfe78db7a",
     "contributing": "1b55c31e41cd4c281826043c3fcee42cdead305f4035cadda0ab891a388a6d67",
     "scope": "15670155bda4b2a5c684a2176d1c0fe6d4039b80e31eb63225c7ddb3707cbcae",
@@ -23,10 +23,11 @@
   },
   "translations": {
     "zh-CN": {
-      "source_digest": "31341ee172ff1a8fdde8ceaf5ac299f5003d95560b40cac3ff8dde6fb016b9bc",
+      "source_digest": "737eb99709dc4a9601faebee52ba88cd31cb65be3462031cf4d63b8dd772c3bf",
       "status": "current",
       "section_digests": {
         "overview": "40bad3f156d11a681da06cfc69ab57623bc766f87a8966927207e3d7193fb375",
+        "quick-start": "d2d39ad31aeab3faf38d102ba4756c6ce3dd3c1c099f1f11d66666ea8801c10b",
         "capabilities": "978d1de0e3d34358c7e2b59765d2cdeb3dd41524075ba3d229daa8541dd56a6f",
         "architecture": "c9a75caf6ae2521b214f1ed787084c21c90a147109b9c41bf032de1d9126716b",
         "core-concepts": "4bcbb6c3cb17bc5a701c5f40dd2ba6de16783b8770de4f35e361c2dde49f6c33",
@@ -35,9 +36,8 @@
         "parallelism": "d83fe5399e9dd24a2a7160c3a5adc521e0f4136dec6e39896bae8ba6fcff1b6e",
         "browser-lifecycle": "3b0a4d42ddba91d7a00fa2eb3728ef16128a5d030d01b5f44aa996bc754dc484",
         "self-hosting": "ac640a39ec54b248a8a1adbff4d8707abe06d5584e006c6334c1d96d6aab079d",
-        "quick-start": "29e90a6e1ce1bf7577c7d98e8e721e4c23892619ea77fbd1e30ca7e4608b5427",
         "security": "a1dfd3aa48dff50c20aa5fb4eabfd0be9a1a7e7e7b40e77cbef49eeb780d5387",
-        "development": "5c9abc7c13023cbea9ab0d7b397aade3b238970761fbf09fc3ddf8212a4e9fe5",
+        "development": "a53f7b183b5c61603e18f930c80c7fa50138346961cbe17f64652322576276f8",
         "repository-layout": "c6ed62fcf9fa2489383d7bf944d940169d636baa62933b931a5e9d7cfe78db7a",
         "contributing": "1b55c31e41cd4c281826043c3fcee42cdead305f4035cadda0ab891a388a6d67",
         "scope": "15670155bda4b2a5c684a2176d1c0fe6d4039b80e31eb63225c7ddb3707cbcae",
@@ -46,10 +46,11 @@
       }
     },
     "zh-TW": {
-      "source_digest": "31341ee172ff1a8fdde8ceaf5ac299f5003d95560b40cac3ff8dde6fb016b9bc",
+      "source_digest": "737eb99709dc4a9601faebee52ba88cd31cb65be3462031cf4d63b8dd772c3bf",
       "status": "current",
       "section_digests": {
         "overview": "40bad3f156d11a681da06cfc69ab57623bc766f87a8966927207e3d7193fb375",
+        "quick-start": "d2d39ad31aeab3faf38d102ba4756c6ce3dd3c1c099f1f11d66666ea8801c10b",
         "capabilities": "978d1de0e3d34358c7e2b59765d2cdeb3dd41524075ba3d229daa8541dd56a6f",
         "architecture": "c9a75caf6ae2521b214f1ed787084c21c90a147109b9c41bf032de1d9126716b",
         "core-concepts": "4bcbb6c3cb17bc5a701c5f40dd2ba6de16783b8770de4f35e361c2dde49f6c33",
@@ -58,9 +59,8 @@
         "parallelism": "d83fe5399e9dd24a2a7160c3a5adc521e0f4136dec6e39896bae8ba6fcff1b6e",
         "browser-lifecycle": "3b0a4d42ddba91d7a00fa2eb3728ef16128a5d030d01b5f44aa996bc754dc484",
         "self-hosting": "ac640a39ec54b248a8a1adbff4d8707abe06d5584e006c6334c1d96d6aab079d",
-        "quick-start": "29e90a6e1ce1bf7577c7d98e8e721e4c23892619ea77fbd1e30ca7e4608b5427",
         "security": "a1dfd3aa48dff50c20aa5fb4eabfd0be9a1a7e7e7b40e77cbef49eeb780d5387",
-        "development": "5c9abc7c13023cbea9ab0d7b397aade3b238970761fbf09fc3ddf8212a4e9fe5",
+        "development": "a53f7b183b5c61603e18f930c80c7fa50138346961cbe17f64652322576276f8",
         "repository-layout": "c6ed62fcf9fa2489383d7bf944d940169d636baa62933b931a5e9d7cfe78db7a",
         "contributing": "1b55c31e41cd4c281826043c3fcee42cdead305f4035cadda0ab891a388a6d67",
         "scope": "15670155bda4b2a5c684a2176d1c0fe6d4039b80e31eb63225c7ddb3707cbcae",
@@ -69,10 +69,11 @@
       }
     },
     "ja": {
-      "source_digest": "31341ee172ff1a8fdde8ceaf5ac299f5003d95560b40cac3ff8dde6fb016b9bc",
+      "source_digest": "737eb99709dc4a9601faebee52ba88cd31cb65be3462031cf4d63b8dd772c3bf",
       "status": "current",
       "section_digests": {
         "overview": "40bad3f156d11a681da06cfc69ab57623bc766f87a8966927207e3d7193fb375",
+        "quick-start": "d2d39ad31aeab3faf38d102ba4756c6ce3dd3c1c099f1f11d66666ea8801c10b",
         "capabilities": "978d1de0e3d34358c7e2b59765d2cdeb3dd41524075ba3d229daa8541dd56a6f",
         "architecture": "c9a75caf6ae2521b214f1ed787084c21c90a147109b9c41bf032de1d9126716b",
         "core-concepts": "4bcbb6c3cb17bc5a701c5f40dd2ba6de16783b8770de4f35e361c2dde49f6c33",
@@ -81,9 +82,8 @@
         "parallelism": "d83fe5399e9dd24a2a7160c3a5adc521e0f4136dec6e39896bae8ba6fcff1b6e",
         "browser-lifecycle": "3b0a4d42ddba91d7a00fa2eb3728ef16128a5d030d01b5f44aa996bc754dc484",
         "self-hosting": "ac640a39ec54b248a8a1adbff4d8707abe06d5584e006c6334c1d96d6aab079d",
-        "quick-start": "29e90a6e1ce1bf7577c7d98e8e721e4c23892619ea77fbd1e30ca7e4608b5427",
         "security": "a1dfd3aa48dff50c20aa5fb4eabfd0be9a1a7e7e7b40e77cbef49eeb780d5387",
-        "development": "5c9abc7c13023cbea9ab0d7b397aade3b238970761fbf09fc3ddf8212a4e9fe5",
+        "development": "a53f7b183b5c61603e18f930c80c7fa50138346961cbe17f64652322576276f8",
         "repository-layout": "c6ed62fcf9fa2489383d7bf944d940169d636baa62933b931a5e9d7cfe78db7a",
         "contributing": "1b55c31e41cd4c281826043c3fcee42cdead305f4035cadda0ab891a388a6d67",
         "scope": "15670155bda4b2a5c684a2176d1c0fe6d4039b80e31eb63225c7ddb3707cbcae",
@@ -92,10 +92,11 @@
       }
     },
     "ko": {
-      "source_digest": "31341ee172ff1a8fdde8ceaf5ac299f5003d95560b40cac3ff8dde6fb016b9bc",
+      "source_digest": "737eb99709dc4a9601faebee52ba88cd31cb65be3462031cf4d63b8dd772c3bf",
       "status": "current",
       "section_digests": {
         "overview": "40bad3f156d11a681da06cfc69ab57623bc766f87a8966927207e3d7193fb375",
+        "quick-start": "d2d39ad31aeab3faf38d102ba4756c6ce3dd3c1c099f1f11d66666ea8801c10b",
         "capabilities": "978d1de0e3d34358c7e2b59765d2cdeb3dd41524075ba3d229daa8541dd56a6f",
         "architecture": "c9a75caf6ae2521b214f1ed787084c21c90a147109b9c41bf032de1d9126716b",
         "core-concepts": "4bcbb6c3cb17bc5a701c5f40dd2ba6de16783b8770de4f35e361c2dde49f6c33",
@@ -104,9 +105,8 @@
         "parallelism": "d83fe5399e9dd24a2a7160c3a5adc521e0f4136dec6e39896bae8ba6fcff1b6e",
         "browser-lifecycle": "3b0a4d42ddba91d7a00fa2eb3728ef16128a5d030d01b5f44aa996bc754dc484",
         "self-hosting": "ac640a39ec54b248a8a1adbff4d8707abe06d5584e006c6334c1d96d6aab079d",
-        "quick-start": "29e90a6e1ce1bf7577c7d98e8e721e4c23892619ea77fbd1e30ca7e4608b5427",
         "security": "a1dfd3aa48dff50c20aa5fb4eabfd0be9a1a7e7e7b40e77cbef49eeb780d5387",
-        "development": "5c9abc7c13023cbea9ab0d7b397aade3b238970761fbf09fc3ddf8212a4e9fe5",
+        "development": "a53f7b183b5c61603e18f930c80c7fa50138346961cbe17f64652322576276f8",
         "repository-layout": "c6ed62fcf9fa2489383d7bf944d940169d636baa62933b931a5e9d7cfe78db7a",
         "contributing": "1b55c31e41cd4c281826043c3fcee42cdead305f4035cadda0ab891a388a6d67",
         "scope": "15670155bda4b2a5c684a2176d1c0fe6d4039b80e31eb63225c7ddb3707cbcae",
@@ -115,10 +115,11 @@
       }
     },
     "es": {
-      "source_digest": "31341ee172ff1a8fdde8ceaf5ac299f5003d95560b40cac3ff8dde6fb016b9bc",
+      "source_digest": "737eb99709dc4a9601faebee52ba88cd31cb65be3462031cf4d63b8dd772c3bf",
       "status": "current",
       "section_digests": {
         "overview": "40bad3f156d11a681da06cfc69ab57623bc766f87a8966927207e3d7193fb375",
+        "quick-start": "d2d39ad31aeab3faf38d102ba4756c6ce3dd3c1c099f1f11d66666ea8801c10b",
         "capabilities": "978d1de0e3d34358c7e2b59765d2cdeb3dd41524075ba3d229daa8541dd56a6f",
         "architecture": "c9a75caf6ae2521b214f1ed787084c21c90a147109b9c41bf032de1d9126716b",
         "core-concepts": "4bcbb6c3cb17bc5a701c5f40dd2ba6de16783b8770de4f35e361c2dde49f6c33",
@@ -127,9 +128,8 @@
         "parallelism": "d83fe5399e9dd24a2a7160c3a5adc521e0f4136dec6e39896bae8ba6fcff1b6e",
         "browser-lifecycle": "3b0a4d42ddba91d7a00fa2eb3728ef16128a5d030d01b5f44aa996bc754dc484",
         "self-hosting": "ac640a39ec54b248a8a1adbff4d8707abe06d5584e006c6334c1d96d6aab079d",
-        "quick-start": "29e90a6e1ce1bf7577c7d98e8e721e4c23892619ea77fbd1e30ca7e4608b5427",
         "security": "a1dfd3aa48dff50c20aa5fb4eabfd0be9a1a7e7e7b40e77cbef49eeb780d5387",
-        "development": "5c9abc7c13023cbea9ab0d7b397aade3b238970761fbf09fc3ddf8212a4e9fe5",
+        "development": "a53f7b183b5c61603e18f930c80c7fa50138346961cbe17f64652322576276f8",
         "repository-layout": "c6ed62fcf9fa2489383d7bf944d940169d636baa62933b931a5e9d7cfe78db7a",
         "contributing": "1b55c31e41cd4c281826043c3fcee42cdead305f4035cadda0ab891a388a6d67",
         "scope": "15670155bda4b2a5c684a2176d1c0fe6d4039b80e31eb63225c7ddb3707cbcae",
@@ -138,10 +138,11 @@
       }
     },
     "pt-BR": {
-      "source_digest": "31341ee172ff1a8fdde8ceaf5ac299f5003d95560b40cac3ff8dde6fb016b9bc",
+      "source_digest": "737eb99709dc4a9601faebee52ba88cd31cb65be3462031cf4d63b8dd772c3bf",
       "status": "current",
       "section_digests": {
         "overview": "40bad3f156d11a681da06cfc69ab57623bc766f87a8966927207e3d7193fb375",
+        "quick-start": "d2d39ad31aeab3faf38d102ba4756c6ce3dd3c1c099f1f11d66666ea8801c10b",
         "capabilities": "978d1de0e3d34358c7e2b59765d2cdeb3dd41524075ba3d229daa8541dd56a6f",
         "architecture": "c9a75caf6ae2521b214f1ed787084c21c90a147109b9c41bf032de1d9126716b",
         "core-concepts": "4bcbb6c3cb17bc5a701c5f40dd2ba6de16783b8770de4f35e361c2dde49f6c33",
@@ -150,9 +151,8 @@
         "parallelism": "d83fe5399e9dd24a2a7160c3a5adc521e0f4136dec6e39896bae8ba6fcff1b6e",
         "browser-lifecycle": "3b0a4d42ddba91d7a00fa2eb3728ef16128a5d030d01b5f44aa996bc754dc484",
         "self-hosting": "ac640a39ec54b248a8a1adbff4d8707abe06d5584e006c6334c1d96d6aab079d",
-        "quick-start": "29e90a6e1ce1bf7577c7d98e8e721e4c23892619ea77fbd1e30ca7e4608b5427",
         "security": "a1dfd3aa48dff50c20aa5fb4eabfd0be9a1a7e7e7b40e77cbef49eeb780d5387",
-        "development": "5c9abc7c13023cbea9ab0d7b397aade3b238970761fbf09fc3ddf8212a4e9fe5",
+        "development": "a53f7b183b5c61603e18f930c80c7fa50138346961cbe17f64652322576276f8",
         "repository-layout": "c6ed62fcf9fa2489383d7bf944d940169d636baa62933b931a5e9d7cfe78db7a",
         "contributing": "1b55c31e41cd4c281826043c3fcee42cdead305f4035cadda0ab891a388a6d67",
         "scope": "15670155bda4b2a5c684a2176d1c0fe6d4039b80e31eb63225c7ddb3707cbcae",
@@ -161,10 +161,11 @@
       }
     },
     "fr": {
-      "source_digest": "31341ee172ff1a8fdde8ceaf5ac299f5003d95560b40cac3ff8dde6fb016b9bc",
+      "source_digest": "737eb99709dc4a9601faebee52ba88cd31cb65be3462031cf4d63b8dd772c3bf",
       "status": "current",
       "section_digests": {
         "overview": "40bad3f156d11a681da06cfc69ab57623bc766f87a8966927207e3d7193fb375",
+        "quick-start": "d2d39ad31aeab3faf38d102ba4756c6ce3dd3c1c099f1f11d66666ea8801c10b",
         "capabilities": "978d1de0e3d34358c7e2b59765d2cdeb3dd41524075ba3d229daa8541dd56a6f",
         "architecture": "c9a75caf6ae2521b214f1ed787084c21c90a147109b9c41bf032de1d9126716b",
         "core-concepts": "4bcbb6c3cb17bc5a701c5f40dd2ba6de16783b8770de4f35e361c2dde49f6c33",
@@ -173,9 +174,8 @@
         "parallelism": "d83fe5399e9dd24a2a7160c3a5adc521e0f4136dec6e39896bae8ba6fcff1b6e",
         "browser-lifecycle": "3b0a4d42ddba91d7a00fa2eb3728ef16128a5d030d01b5f44aa996bc754dc484",
         "self-hosting": "ac640a39ec54b248a8a1adbff4d8707abe06d5584e006c6334c1d96d6aab079d",
-        "quick-start": "29e90a6e1ce1bf7577c7d98e8e721e4c23892619ea77fbd1e30ca7e4608b5427",
         "security": "a1dfd3aa48dff50c20aa5fb4eabfd0be9a1a7e7e7b40e77cbef49eeb780d5387",
-        "development": "5c9abc7c13023cbea9ab0d7b397aade3b238970761fbf09fc3ddf8212a4e9fe5",
+        "development": "a53f7b183b5c61603e18f930c80c7fa50138346961cbe17f64652322576276f8",
         "repository-layout": "c6ed62fcf9fa2489383d7bf944d940169d636baa62933b931a5e9d7cfe78db7a",
         "contributing": "1b55c31e41cd4c281826043c3fcee42cdead305f4035cadda0ab891a388a6d67",
         "scope": "15670155bda4b2a5c684a2176d1c0fe6d4039b80e31eb63225c7ddb3707cbcae",
@@ -184,10 +184,11 @@
       }
     },
     "de": {
-      "source_digest": "31341ee172ff1a8fdde8ceaf5ac299f5003d95560b40cac3ff8dde6fb016b9bc",
+      "source_digest": "737eb99709dc4a9601faebee52ba88cd31cb65be3462031cf4d63b8dd772c3bf",
       "status": "current",
       "section_digests": {
         "overview": "40bad3f156d11a681da06cfc69ab57623bc766f87a8966927207e3d7193fb375",
+        "quick-start": "d2d39ad31aeab3faf38d102ba4756c6ce3dd3c1c099f1f11d66666ea8801c10b",
         "capabilities": "978d1de0e3d34358c7e2b59765d2cdeb3dd41524075ba3d229daa8541dd56a6f",
         "architecture": "c9a75caf6ae2521b214f1ed787084c21c90a147109b9c41bf032de1d9126716b",
         "core-concepts": "4bcbb6c3cb17bc5a701c5f40dd2ba6de16783b8770de4f35e361c2dde49f6c33",
@@ -196,9 +197,8 @@
         "parallelism": "d83fe5399e9dd24a2a7160c3a5adc521e0f4136dec6e39896bae8ba6fcff1b6e",
         "browser-lifecycle": "3b0a4d42ddba91d7a00fa2eb3728ef16128a5d030d01b5f44aa996bc754dc484",
         "self-hosting": "ac640a39ec54b248a8a1adbff4d8707abe06d5584e006c6334c1d96d6aab079d",
-        "quick-start": "29e90a6e1ce1bf7577c7d98e8e721e4c23892619ea77fbd1e30ca7e4608b5427",
         "security": "a1dfd3aa48dff50c20aa5fb4eabfd0be9a1a7e7e7b40e77cbef49eeb780d5387",
-        "development": "5c9abc7c13023cbea9ab0d7b397aade3b238970761fbf09fc3ddf8212a4e9fe5",
+        "development": "a53f7b183b5c61603e18f930c80c7fa50138346961cbe17f64652322576276f8",
         "repository-layout": "c6ed62fcf9fa2489383d7bf944d940169d636baa62933b931a5e9d7cfe78db7a",
         "contributing": "1b55c31e41cd4c281826043c3fcee42cdead305f4035cadda0ab891a388a6d67",
         "scope": "15670155bda4b2a5c684a2176d1c0fe6d4039b80e31eb63225c7ddb3707cbcae",
@@ -207,10 +207,11 @@
       }
     },
     "ru": {
-      "source_digest": "31341ee172ff1a8fdde8ceaf5ac299f5003d95560b40cac3ff8dde6fb016b9bc",
+      "source_digest": "737eb99709dc4a9601faebee52ba88cd31cb65be3462031cf4d63b8dd772c3bf",
       "status": "current",
       "section_digests": {
         "overview": "40bad3f156d11a681da06cfc69ab57623bc766f87a8966927207e3d7193fb375",
+        "quick-start": "d2d39ad31aeab3faf38d102ba4756c6ce3dd3c1c099f1f11d66666ea8801c10b",
         "capabilities": "978d1de0e3d34358c7e2b59765d2cdeb3dd41524075ba3d229daa8541dd56a6f",
         "architecture": "c9a75caf6ae2521b214f1ed787084c21c90a147109b9c41bf032de1d9126716b",
         "core-concepts": "4bcbb6c3cb17bc5a701c5f40dd2ba6de16783b8770de4f35e361c2dde49f6c33",
@@ -219,9 +220,8 @@
         "parallelism": "d83fe5399e9dd24a2a7160c3a5adc521e0f4136dec6e39896bae8ba6fcff1b6e",
         "browser-lifecycle": "3b0a4d42ddba91d7a00fa2eb3728ef16128a5d030d01b5f44aa996bc754dc484",
         "self-hosting": "ac640a39ec54b248a8a1adbff4d8707abe06d5584e006c6334c1d96d6aab079d",
-        "quick-start": "29e90a6e1ce1bf7577c7d98e8e721e4c23892619ea77fbd1e30ca7e4608b5427",
         "security": "a1dfd3aa48dff50c20aa5fb4eabfd0be9a1a7e7e7b40e77cbef49eeb780d5387",
-        "development": "5c9abc7c13023cbea9ab0d7b397aade3b238970761fbf09fc3ddf8212a4e9fe5",
+        "development": "a53f7b183b5c61603e18f930c80c7fa50138346961cbe17f64652322576276f8",
         "repository-layout": "c6ed62fcf9fa2489383d7bf944d940169d636baa62933b931a5e9d7cfe78db7a",
         "contributing": "1b55c31e41cd4c281826043c3fcee42cdead305f4035cadda0ab891a388a6d67",
         "scope": "15670155bda4b2a5c684a2176d1c0fe6d4039b80e31eb63225c7ddb3707cbcae",

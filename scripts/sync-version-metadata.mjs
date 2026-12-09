@@ -25,7 +25,7 @@ async function syncJson(path, mutate) {
   mutate(value);
   const next = stableJson(value);
   if (check) {
-    if (raw.replaceAll('\r\n', '\n') !== next) fail(`${path} is stale; run npm run sync:version-metadata`);
+    if (raw.replaceAll('\r\n', '\n') !== next) fail(`${path} is stale; run corepack pnpm run sync:version-metadata`);
     return false;
   }
   if (raw.replaceAll('\r\n', '\n') === next) return false;
@@ -42,7 +42,7 @@ async function syncReadme(path, version) {
   if (matches.length !== 1) fail(`${path} must contain exactly one canonical Version badge`);
   const next = raw.replace(pattern, badge);
   if (check) {
-    if (next !== raw) fail(`${path} version badge is stale; run npm run sync:version-metadata`);
+    if (next !== raw) fail(`${path} version badge is stale; run corepack pnpm run sync:version-metadata`);
     return false;
   }
   if (next === raw) return false;
@@ -55,12 +55,6 @@ const pkg = JSON.parse(await readFile(packagePath, 'utf8'));
 const version = semver(pkg.version);
 
 const changed = [];
-if (await syncJson(resolve(root, 'package-lock.json'), (lock) => {
-  lock.version = version;
-  if (!lock.packages || typeof lock.packages !== 'object' || !lock.packages['']) fail('package-lock.json is missing packages[""]');
-  lock.packages[''].version = version;
-})) changed.push('package-lock.json');
-
 if (await syncJson(resolve(root, 'manifest.json'), (manifest) => {
   manifest.version = version;
 })) changed.push('manifest.json');

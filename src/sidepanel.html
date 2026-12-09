@@ -8,13 +8,16 @@
 </head>
 <body>
   <header class="topbar">
-    <div><h1>Charterion</h1><p>Coordinate open ChatGPT conversations locally.</p></div>
+    <div><h1>Charterion</h1><p>Local agent workspace</p></div>
     <button id="refresh" type="button">Refresh</button>
   </header>
+  <nav class="workspace-nav" aria-label="Workspace sections">
+    <a href="#agents-section">Agents</a><a href="#tasks-section">Tasks</a><a href="#messages-section">Messages</a><a href="#state-section">State</a>
+  </nav>
   <main>
     <section class="composer-card control-plane-card">
-      <div class="section-heading"><h2>Local control plane</h2><span id="control-status" class="muted">Checking…</span></div>
-      <p id="control-summary" class="muted">GAM Kernel / SQLite authority, ChatGPT authentication, Change Requests, reviews, and merge queue.</p>
+      <div class="section-heading"><h2>Local control plane</h2><span id="control-status" class="muted" role="status">Checking…</span></div>
+      <p id="control-summary" class="muted" aria-live="polite">GAM Kernel / SQLite authority, ChatGPT authentication, Change Requests, reviews, and merge queue.</p>
       <div id="control-projects" class="control-projects"></div>
     </section>
     <section class="composer-card">
@@ -28,7 +31,13 @@
       <p id="send-status" class="muted" aria-live="polite"></p>
     </section>
 
-    <section class="composer-card task-editor">
+    <section id="agents-section" class="agent-section">
+      <div class="section-heading"><h2>Agents</h2><span id="summary" class="muted"></span></div>
+      <div id="agents" class="agents"></div>
+      <div id="empty" class="empty" hidden>No open ChatGPT conversations were detected.</div>
+    </section>
+
+    <section id="tasks-section" class="composer-card task-editor">
       <div class="section-heading"><h2>Task DAG</h2><div class="actions compact"><label class="toggle"><input id="supervisor-enabled" type="checkbox"> Auto supervisor</label><button id="run-ready" class="primary" type="button">Run ready</button></div></div>
       <div class="task-form-grid">
         <label>Title<input id="task-title" autocomplete="off" placeholder="Implement feature"></label>
@@ -45,7 +54,7 @@
       <div id="dag-view" class="dag-view"></div>
       <div id="tasks" class="tasks"></div>
     </section>
-    <section class="composer-card message-editor">
+    <section id="messages-section" class="composer-card message-editor">
       <div class="section-heading"><h2>Team messages</h2><span class="muted">Semantic plane</span></div>
       <div class="task-form-grid">
         <label>Project<input id="message-project" autocomplete="off" placeholder="required project"></label>
@@ -61,21 +70,16 @@
       <div id="messages" class="messages"></div>
     </section>
 
-    <section class="composer-card">
-      <div class="section-heading"><h2>State backup</h2><span class="muted">Schema v2</span></div>
-      <textarea id="state-json" rows="6" spellcheck="false" placeholder="Exported manager state appears here. Paste a state document here to import."></textarea>
+    <details id="state-section" class="composer-card state-editor">
+      <summary>State import / export</summary>
+      <textarea id="state-json" aria-label="State JSON" rows="6" spellcheck="false" placeholder="Exported manager state appears here. Paste a state document here to import."></textarea>
       <div class="actions">
         <button id="export-state" type="button">Export state</button>
         <button id="import-state" type="button">Import state</button>
       </div>
       <p id="state-status" class="muted" aria-live="polite"></p>
-    </section>
+    </details>
 
-    <section>
-      <div class="section-heading"><h2>Agents</h2><span id="summary" class="muted"></span></div>
-      <div id="agents" class="agents"></div>
-      <div id="empty" class="empty" hidden>No open ChatGPT conversations were detected.</div>
-    </section>
   </main>
   <script src="sidepanel.js"></script>
 </body>

@@ -16,4 +16,4 @@ List the commands and evidence used to validate the change.
 - [ ] Tests cover changed behavior.
 - [ ] Public behavior/documentation is updated when needed.
 - [ ] No secrets or private runtime data are included.
-- [ ] `npm run verify` passes.
+- [ ] `pnpm run verify` passes.

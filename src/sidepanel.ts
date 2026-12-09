@@ -31,6 +31,7 @@ const stateStatus = required<HTMLParagraphElement>('state-status');
 const selected = new Set<number>();
 let tabs: ManagedTab[] = [];
 let tasks: ManagedTask[] = [];
+let taskTitles = new Map<string, string>();
 let messages: ManagedMessage[] = [];
 let supervisorEnabled = false;
 let controlSnapshot: NativeControlSnapshot | undefined;
@@ -64,7 +65,7 @@ function setStatus(node: HTMLElement, text: string, isError = false): void {
 }
 
 function taskName(taskId: string): string {
-  return tasks.find((item) => item.task.id === taskId)?.task.title ?? taskId;
+  return taskTitles.get(taskId) ?? taskId;
 }
 
 function bindingInput(labelText: string, value: string, wide = false): { wrap: HTMLLabelElement; input: HTMLInputElement } {
@@ -99,6 +100,8 @@ function renderAgent(tab: ManagedTab): HTMLElement {
   const head = el('div', 'agent-head');
   const checkbox = el('input', 'agent-select');
   checkbox.type = 'checkbox';
+  checkbox.dataset.tabId = String(tab.tabId);
+  checkbox.setAttribute('aria-label', 'Select ' + (tab.binding.role || tab.snapshot.title));
   checkbox.checked = selected.has(tab.tabId);
   checkbox.addEventListener('change', () => checkbox.checked ? selected.add(tab.tabId) : selected.delete(tab.tabId));
   const title = el('div', 'agent-title');
@@ -175,6 +178,7 @@ function renderAttemptHistory(managed: ManagedTask): HTMLElement | undefined {
 
 function renderTask(managed: ManagedTask): HTMLElement {
   const card = el('article', 'task-card');
+  card.dataset.itemId = managed.task.id;
   const head = el('div', 'task-head');
   const title = el('div', 'task-title');
   const strong = el('strong');
@@ -392,17 +396,47 @@ function ensureReviewTargetDependency(): void {
   }
 }
 
+function groupBy<T, K>(items: readonly T[], keyOf: (item: T) => K): Map<K, T[]> {
+  const groups = new Map<K, T[]>();
+  for (const item of items) {
+    const key = keyOf(item);
+    const group = groups.get(key);
+    if (group) group.push(item);
+    else groups.set(key, [item]);
+  }
+  return groups;
+}
+
 function renderControl(): void {
-  if (!controlSnapshot) { controlProjects.replaceChildren(); controlSummary.textContent = 'Browser orchestration remains available without the local control plane.'; return; }
-  const runtime = [...controlSnapshot.browserRuntime].sort((x, y) => y.observedAt - x.observedAt)[0];
+  const snapshot = controlSnapshot;
+  if (!snapshot) { controlProjects.replaceChildren(); return; }
+  const runtime = snapshot.browserRuntime.reduce<(typeof snapshot.browserRuntime)[number] | undefined>(
+    (latest, item) => !latest || item.observedAt > latest.observedAt ? item : latest, undefined,
+  );
+  const agents = groupBy(snapshot.agents, (item) => item.projectId);
+  const resources = groupBy(snapshot.resources, (item) => item.projectId);
+  const leases = groupBy(snapshot.leases.filter((item) => item.status === 'active'), (item) => item.projectId);
+  const changesByProject = groupBy(snapshot.changeRequests, (item) => item.projectId);
+  const requests = groupBy(snapshot.workerRequests.filter((item) => item.status === 'open'), (item) => item.projectId);
+  const latestReviews = new Map(snapshot.reviews.map((item) => [item.changeRequestId, item]));
+  const queues = groupBy(snapshot.mergeQueue, (item) => item.changeRequestId);
   const auth = runtime?.authStatus ?? 'unknown';
-  const cards = controlSnapshot.projects.map((project) => {
+  const cards = snapshot.projects.map((project) => {
     const card = el('article', 'control-project-card'); const title = el('strong'); title.textContent = project.name; const meta = el('small');
-    const agentCount = controlSnapshot!.agents.filter((x) => x.projectId === project.id).length; const resourceCount = controlSnapshot!.resources.filter((x) => x.projectId === project.id).length; const leaseCount = controlSnapshot!.leases.filter((x) => x.projectId === project.id && x.status === 'active').length;
-    const changes = controlSnapshot!.changeRequests.filter((x) => x.projectId === project.id); const openRequests = controlSnapshot!.workerRequests.filter((x) => x.projectId === project.id && x.status === 'open'); const reviewable = changes.filter((x) => x.status === 'open').length; const mergeReady = changes.filter((x) => x.status === 'approved' || x.status === 'queued').length;
+    const projectAgents = agents.get(project.id) ?? [];
+    const agentCount = projectAgents.length;
+    const resourceCount = resources.get(project.id)?.length ?? 0;
+    const leaseCount = leases.get(project.id)?.length ?? 0;
+    const changes = changesByProject.get(project.id) ?? [];
+    const openRequests = requests.get(project.id) ?? [];
+    let reviewable = 0;
+    let mergeReady = 0;
+    for (const change of changes) {
+      if (change.status === 'open') reviewable++;
+      else if (change.status === 'approved' || change.status === 'queued') mergeReady++;
+    }
     meta.textContent = [project.status, project.isolationTier, agentCount + ' agent(s)', resourceCount + ' resource(s)', leaseCount + ' active lease(s)', reviewable + ' reviewable CR(s)', openRequests.length + ' worker request(s)', mergeReady + ' merge-ready'].join(' · ');
     const path = el('code', 'control-project-path'); path.textContent = project.rootPath; card.append(title, meta, path);
-    const projectAgents = controlSnapshot!.agents.filter((agent) => agent.projectId === project.id);
     for (const agent of projectAgents) {
       const row = el('div', 'control-agent-row');
       const tab = agent.browserTabId !== undefined ? 'tab ' + agent.browserTabId : 'no tab';
@@ -416,11 +450,13 @@ function renderControl(): void {
       row.title = request.body + (request.suggestedAction ? '\nSuggested: ' + request.suggestedAction : '');
       card.append(row);
     }
-    for (const change of changes.slice(-5).reverse()) { const row = el('div', 'control-change-row'); const reviews = controlSnapshot!.reviews.filter((x) => x.changeRequestId === change.id); const latestReview = reviews.at(-1); const queue = controlSnapshot!.mergeQueue.find((x) => x.changeRequestId === change.id); const reviewText = latestReview ? latestReview.verdict : 'pending-review'; const queueText = queue ? queue.status + (queue.candidateSha ? ':' + queue.candidateSha.slice(0, 10) : '') : 'not-queued'; row.textContent = [change.status, change.branch + ' → ' + change.targetBranch, 'r' + change.revision, change.headSha.slice(0, 10), reviewText, queueText].join(' · '); card.append(row); }
+    for (const change of changes.slice(-5).reverse()) { const row = el('div', 'control-change-row'); const latestReview = latestReviews.get(change.id); const queue = queues.get(change.id)?.[0]; const reviewText = latestReview ? latestReview.verdict : 'pending-review'; const queueText = queue ? queue.status + (queue.candidateSha ? ':' + queue.candidateSha.slice(0, 10) : '') : 'not-queued'; row.textContent = [change.status, change.branch + ' → ' + change.targetBranch, 'r' + change.revision, change.headSha.slice(0, 10), reviewText, queueText].join(' · '); card.append(row); }
     return card;
   });
-  controlProjects.replaceChildren(...cards); const activeLeases = controlSnapshot.leases.filter((x) => x.status === 'active').length; const tabs = runtime?.openTabs ?? 0;
-  controlSummary.textContent = ['ChatGPT ' + auth, tabs + ' tab(s)', controlSnapshot.projects.length + ' project(s)', controlSnapshot.agents.length + ' agent slot(s)', activeLeases + ' active lease(s)', controlSnapshot.mergeQueue.filter((x) => x.status === 'validating').length + ' validating merge(s)'].join(' · ');
+  controlProjects.replaceChildren(...cards);
+  const activeLeases = [...leases.values()].reduce((count, group) => count + group.length, 0);
+  const tabs = runtime?.openTabs ?? 0;
+  controlSummary.textContent = ['ChatGPT ' + auth, tabs + ' tab(s)', snapshot.projects.length + ' project(s)', snapshot.agents.length + ' agent slot(s)', activeLeases + ' active lease(s)', snapshot.mergeQueue.filter((x) => x.status === 'validating').length + ' validating merge(s)'].join(' · ');
 }
 
 async function refreshControlOnce(force = false): Promise<void> {
@@ -459,10 +495,57 @@ function refreshControl(force = false): Promise<void> {
   return controlRefreshInFlight;
 }
 
+interface AgentCard {
+  conversationKey: string;
+  signature: string;
+  node: HTMLElement;
+}
+
+let agentCards = new Map<number, AgentCard>();
+
+function renderAgents(): void {
+  const active = document.activeElement;
+  const next = new Map<number, AgentCard>();
+  let position = agentsRoot.firstElementChild;
+  for (const tab of tabs) {
+    const conversationKey = tab.snapshot.conversationKey;
+    const signature = JSON.stringify(tab);
+    const previous = agentCards.get(tab.tabId);
+    const editing = active instanceof HTMLInputElement && active.type !== 'checkbox' && previous?.node.contains(active);
+    const card = previous && previous.conversationKey === conversationKey && (previous.signature === signature || editing)
+      ? previous
+      : { conversationKey, signature, node: renderAgent(tab) };
+    next.set(tab.tabId, card);
+    if (card.node !== position) agentsRoot.insertBefore(card.node, position);
+    position = card.node.nextElementSibling;
+  }
+  while (position) {
+    const obsolete = position;
+    position = position.nextElementSibling;
+    obsolete.remove();
+  }
+  agentCards = next;
+  updateAgentSelection();
+}
+
+agentsRoot.addEventListener('focusout', () => queueMicrotask(renderAgents));
+
+function renderWithHistory(root: HTMLElement, cards: HTMLElement[]): void {
+  const expanded = new Set([...root.querySelectorAll<HTMLElement>('article[data-item-id]')]
+    .filter((card) => card.querySelector('details[open]'))
+    .map((card) => card.dataset.itemId));
+  for (const card of cards) {
+    if (!expanded.has(card.dataset.itemId)) continue;
+    const history = card.querySelector('details');
+    if (history) history.open = true;
+  }
+  root.replaceChildren(...cards);
+}
+
 function render(): void {
-  agentsRoot.replaceChildren(...tabs.map(renderAgent));
-  tasksRoot.replaceChildren(...tasks.map(renderTask));
-  messagesRoot.replaceChildren(...messages.map(renderMessage));
+  renderAgents();
+  renderWithHistory(tasksRoot, tasks.map(renderTask));
+  renderWithHistory(messagesRoot, messages.map(renderMessage));
   renderDag();
   updateTaskEditorOptions();
   emptyState.hidden = tabs.length !== 0;
@@ -480,6 +563,7 @@ async function refreshOnce(): Promise<void> {
     const response = await request<{ tabs: ManagedTab[]; tasks: ManagedTask[]; messages: ManagedMessage[]; supervisorEnabled: boolean }>({ type: 'manager:list' });
     tabs = response.tabs;
     tasks = response.tasks;
+    taskTitles = new Map(tasks.map(({ task }) => [task.id, task.title]));
     messages = response.messages;
     supervisorEnabled = response.supervisorEnabled;
     required<HTMLInputElement>('supervisor-enabled').checked = supervisorEnabled;
@@ -506,10 +590,11 @@ function refresh(): Promise<void> {
 }
 
 function scheduleRefresh(): void {
-  if (refreshTimer !== undefined) window.clearTimeout(refreshTimer);
+  if (refreshTimer !== undefined) return;
   refreshTimer = window.setTimeout(() => {
     refreshTimer = undefined;
     void refresh();
+    void refreshControl();
   }, 120);
 }
 
@@ -635,13 +720,19 @@ required<HTMLInputElement>('supervisor-enabled').addEventListener('change', (eve
 });
 required<HTMLSelectElement>('task-kind').addEventListener('change', updateTaskKindFields);
 required<HTMLSelectElement>('task-review-target').addEventListener('change', ensureReviewTargetDependency);
+function updateAgentSelection(): void {
+  for (const checkbox of agentsRoot.querySelectorAll<HTMLInputElement>('input.agent-select')) {
+    checkbox.checked = selected.has(Number(checkbox.dataset.tabId));
+  }
+}
+
 required<HTMLButtonElement>('select-idle').addEventListener('click', () => {
   for (const tab of tabs) if (tab.snapshot.status === 'idle') selected.add(tab.tabId);
-  render();
+  updateAgentSelection();
 });
 required<HTMLButtonElement>('clear-selection').addEventListener('click', () => {
   selected.clear();
-  render();
+  updateAgentSelection();
 });
 
 chrome.runtime.onMessage.addListener((message: RuntimeNotice) => {
@@ -658,6 +749,7 @@ void refreshControl(true);
 
 function renderMessage(managed: ManagedMessage): HTMLElement {
   const card = el('article', 'message-card');
+  card.dataset.itemId = managed.message.id;
   const head = el('div', 'message-head');
   const title = el('div', 'message-title');
   const strong = el('strong');
