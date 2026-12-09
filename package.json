@@ -24,13 +24,13 @@
     "third-party-notices": "node scripts/generate_third_party_notices.mjs"
   },
   "devDependencies": {
-    "@types/chrome": "^0.2.8",
+    "@types/chrome": "0.3.0",
     "@types/jsdom": "^30.0.0",
-    "@types/node": "^26.4.1",
+    "@types/node": "26.6.1",
     "esbuild": "^0.28.2",
-    "jsdom": "^30.0.1",
+    "jsdom": "30.1.0",
     "typescript": "^7.0.2",
-    "vitest": "^5.0.0"
+    "vitest": "5.0.1"
   },
   "packageManager": "pnpm@12.26.0",
   "engines": {
