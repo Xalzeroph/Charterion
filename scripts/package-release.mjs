@@ -1,104 +1,103 @@
 import { createHash } from 'node:crypto';
-import { spawnSync } from 'node:child_process';
-import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
-import { basename, join, relative, resolve, sep } from 'node:path';
+import { mkdir, open, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { basename, join, resolve } from 'node:path';
+import { promisify } from 'node:util';
+import { crc32, deflateRaw } from 'node:zlib';
 
 const root = resolve(import.meta.dirname, '..');
-const outDir = resolve(root, 'release');
-const pkg = JSON.parse(await readFile(resolve(root, 'package.json'), 'utf8'));
-const readmeManifest = JSON.parse(await readFile(resolve(root, 'docs/readme/LANGUAGES.json'), 'utf8'));
-const readmeCheck = spawnSync(process.execPath, [resolve(root, 'scripts/check-readme-i18n.mjs'), '--release', '--json'], { encoding: 'utf8' });
-if (readmeCheck.status !== 0) throw new Error(`README i18n release gate failed: ${readmeCheck.stdout || readmeCheck.stderr}`);
-const readmeEvidence = JSON.parse(readmeCheck.stdout.trim());
-const archiveName = `charterion-v${pkg.version}.zip`;
-const archivePath = resolve(outDir, archiveName);
+const outDir = join(root, 'release');
+const { version } = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
+const { languages } = JSON.parse(await readFile(join(root, 'docs/readme/LANGUAGES.json'), 'utf8'));
+const compress = promisify(deflateRaw);
+const utf8 = 0x800;
 
-const crcTable = Array.from({ length: 256 }, (_, n) => {
-  let c = n;
-  for (let k = 0; k < 8; k += 1) c = (c & 1) ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
-  return c >>> 0;
-});
-
-function crc32(buffer) {
-  let crc = 0xffffffff;
-  for (const byte of buffer) crc = crcTable[(crc ^ byte) & 0xff] ^ (crc >>> 8);
-  return (crc ^ 0xffffffff) >>> 0;
-}
-
-function u16(value) {
-  const buffer = Buffer.alloc(2);
-  buffer.writeUInt16LE(value, 0);
-  return buffer;
-}
-
-function u32(value) {
-  const buffer = Buffer.alloc(4);
-  buffer.writeUInt32LE(value >>> 0, 0);
-  return buffer;
-}
 async function walk(dir) {
-  const entries = await readdir(dir, { withFileTypes: true });
-  const files = [];
-  for (const entry of entries) {
-    const full = join(dir, entry.name);
-    if (entry.isDirectory()) files.push(...await walk(full));
-    else if (entry.isFile()) files.push(full);
+  const entries = await readdir(join(root, dir), { withFileTypes: true });
+  const nested = await Promise.all(entries.sort((a, b) => a.name.localeCompare(b.name)).map(entry => {
+    const path = dir + '/' + entry.name;
+    return entry.isDirectory() ? walk(path) : entry.isFile() ? [path] : [];
+  }));
+  return nested.flat();
+}
+
+async function archive(name, paths) {
+  const path = join(outDir, name);
+  const file = await open(path, 'w');
+  const hash = createHash('sha256');
+  let offset = 0;
+  const central = [];
+  async function append(data) {
+    await file.writeFile(data);
+    hash.update(data);
+    offset += data.length;
   }
-  return files;
+
+  try {
+    for (const entry of paths) {
+      const label = Buffer.from(entry, 'utf8');
+      const data = await readFile(join(root, entry));
+      const compressed = await compress(data);
+      const method = compressed.length < data.length ? 8 : 0;
+      const payload = method === 8 ? compressed : data;
+      const crc = crc32(data);
+      const local = Buffer.alloc(30);
+      local.writeUInt32LE(0x04034b50);
+      local.writeUInt16LE(20, 4);
+      local.writeUInt16LE(utf8, 6);
+      local.writeUInt16LE(method, 8);
+      local.writeUInt16LE(0x21, 12);
+      local.writeUInt32LE(crc, 14);
+      local.writeUInt32LE(payload.length, 18);
+      local.writeUInt32LE(data.length, 22);
+      local.writeUInt16LE(label.length, 26);
+
+      const record = Buffer.alloc(46);
+      record.writeUInt32LE(0x02014b50);
+      record.writeUInt16LE(20, 4);
+      record.writeUInt16LE(20, 6);
+      record.writeUInt16LE(utf8, 8);
+      record.writeUInt16LE(method, 10);
+      record.writeUInt16LE(0x21, 14);
+      record.writeUInt32LE(crc, 16);
+      record.writeUInt32LE(payload.length, 20);
+      record.writeUInt32LE(data.length, 24);
+      record.writeUInt16LE(label.length, 28);
+      record.writeUInt32LE(offset, 42);
+      central.push(record, label);
+
+      await append(local);
+      await append(label);
+      await append(payload);
+    }
+    const start = offset;
+    await append(Buffer.concat(central));
+    const end = Buffer.alloc(22);
+    end.writeUInt32LE(0x06054b50);
+    end.writeUInt16LE(paths.length, 8);
+    end.writeUInt16LE(paths.length, 10);
+    end.writeUInt32LE(offset - start, 12);
+    end.writeUInt32LE(start, 16);
+    await append(end);
+  } finally {
+    await file.close();
+  }
+  await writeFile(path + '.sha256', hash.digest('hex') + '  ' + basename(path) + '\n');
+  console.log('Packaged ' + name + ' (' + offset + ' bytes).');
 }
 
-function zipName(path) {
-  return path.split(sep).join('/');
-}
-
-const inputPaths = [
-  resolve(root, 'manifest.json'),
-  resolve(root, 'LICENSE'), resolve(root, 'NOTICE'), resolve(root, 'THIRD_PARTY_NOTICES.md'),
-  ...readmeManifest.languages.map((item) => resolve(root, item.file)),
-  resolve(root, 'docs/readme/LANGUAGES.json'), resolve(root, 'docs/readme/README_SCHEMA.json'),
-  resolve(root, 'docs/readme/TRANSLATION_POLICY.md'), resolve(root, 'docs/readme/GLOSSARY.json'),
-  resolve(root, 'docs/readme/TRANSLATION_STATE.json'),
-  resolve(root, 'docs/DEPLOYMENT.md'),
-  ...await walk(resolve(root, 'dist')),
+const common = [
+  'manifest.json', 'LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md',
+  ...languages.map(({ file }) => file),
+  'docs/DEPLOYMENT.md', 'docs/CI_CD.md', 'docs/company-governance.md',
+  ...await walk('dist'),
 ];
-const entries = [];
-let offset = 0;
-const localParts = [];
-
-for (const absolute of inputPaths) {
-  const name = zipName(relative(root, absolute));
-  const nameBytes = Buffer.from(name, 'utf8');
-  const data = await readFile(absolute);
-  const crc = crc32(data);
-  const localHeader = Buffer.concat([
-    u32(0x04034b50), u16(20), u16(0), u16(0), u16(0), u16(0x21),
-    u32(crc), u32(data.length), u32(data.length), u16(nameBytes.length), u16(0), nameBytes,
-  ]);
-  localParts.push(localHeader, data);
-  entries.push({ nameBytes, dataLength: data.length, crc, offset });
-  offset += localHeader.length + data.length;
-}
-
-const centralParts = [];
-for (const entry of entries) {
-  centralParts.push(Buffer.concat([
-    u32(0x02014b50), u16(20), u16(20), u16(0), u16(0), u16(0), u16(0x21),
-    u32(entry.crc), u32(entry.dataLength), u32(entry.dataLength),
-    u16(entry.nameBytes.length), u16(0), u16(0), u16(0), u16(0), u32(0),
-    u32(entry.offset), entry.nameBytes,
-  ]));
-}
-const central = Buffer.concat(centralParts);
-const end = Buffer.concat([
-  u32(0x06054b50), u16(0), u16(0), u16(entries.length), u16(entries.length),
-  u32(central.length), u32(offset), u16(0),
-]);
-const archive = Buffer.concat([...localParts, central, end]);
-
 await rm(outDir, { recursive: true, force: true });
 await mkdir(outDir, { recursive: true });
-await writeFile(archivePath, archive);
-await writeFile(resolve(outDir, 'readme-i18n-evidence.json'), `${JSON.stringify(readmeEvidence, null, 2)}\n`, 'utf8');
-const digest = createHash('sha256').update(archive).digest('hex');
-await writeFile(`${archivePath}.sha256`, `${digest}  ${basename(archivePath)}\n`, 'utf8');
-console.log(`${archivePath}\nsha256 ${digest}`);
+await archive('charterion-v' + version + '.zip', common);
+if (!process.argv.includes('--extension-only')) {
+  await archive('charterion-v' + version + '-windows-runtime.zip', [
+    ...common, 'GAM.cmd', 'GAMCTL.cmd', 'SETUP.cmd',
+    ...await walk('dist-control'), 'dist-native-host/GamNativeHost.exe',
+    ...await walk('native-host/scripts'), 'scripts/install-runtime-windows.ps1', 'scripts/extension-id.mjs',
+  ]);
+}

@@ -179,16 +179,11 @@ Candidate 不得 self-approve；promotion 要求 exact parent/candidate SHA、�
 <!-- readme-section:development -->
 ## 開發與驗證
 
-完整變更至少應通過 type check、architecture、unit/fault 與 smoke gate；release 另加 README i18n release gate。
+在本機建置兩個執行環境；修改功能時按需執行現有測試。
 
 ```powershell
-corepack pnpm run check
-corepack pnpm run check:control
-corepack pnpm run check:architecture
+corepack pnpm run build
 corepack pnpm test
-corepack pnpm run test:faults
-corepack pnpm run verify
-corepack pnpm run verify:full
 ```
 
 <!-- readme-section:repository-layout -->
@@ -198,7 +193,7 @@ corepack pnpm run verify:full
 src/            Browser extension runtime and typed policies
 control/        Deterministic Kernel, SQLite authority, RPC, leases, evidence
 native-host/    Chromium Native Messaging bridge
-scripts/        Build, verification, packaging, smoke, and Windows setup tools
+scripts/        Build, packaging, and Windows setup tools
 tests/          Browser/runtime/unit/fault tests
 docs/           Architecture and operational documentation
 ```
@@ -223,4 +218,4 @@ GAM 目前專注 `chatgpt.com` 上的 ChatGPT Web。Generic LLM API、hosted orc
 <!-- readme-section:status -->
 ## 開發狀態
 
-Charterion 仍在持續開發。Release Candidate 必須通過 repository verification、README i18n release gate，以及 evidence-based review/promotion boundary，才可視為 stable。
+Charterion 正在持續開發，已發行版本請參閱 Releases 頁面。

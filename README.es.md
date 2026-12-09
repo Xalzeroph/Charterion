@@ -179,16 +179,11 @@ El Candidate no puede self-approve. Promotion requiere exact parent/candidate SH
 <!-- readme-section:development -->
 ## Desarrollo y verificación
 
-Los cambios deben pasar type check, architecture, unit/fault y smoke gates; los releases añaden el README i18n release gate.
+Compila ambos entornos localmente y ejecuta las pruebas existentes cuando cambies el comportamiento.
 
 ```powershell
-corepack pnpm run check
-corepack pnpm run check:control
-corepack pnpm run check:architecture
+corepack pnpm run build
 corepack pnpm test
-corepack pnpm run test:faults
-corepack pnpm run verify
-corepack pnpm run verify:full
 ```
 
 <!-- readme-section:repository-layout -->
@@ -198,7 +193,7 @@ corepack pnpm run verify:full
 src/            Browser extension runtime and typed policies
 control/        Deterministic Kernel, SQLite authority, RPC, leases, evidence
 native-host/    Chromium Native Messaging bridge
-scripts/        Build, verification, packaging, smoke, and Windows setup tools
+scripts/        Build, packaging, and Windows setup tools
 tests/          Browser/runtime/unit/fault tests
 docs/           Architecture and operational documentation
 ```
@@ -223,4 +218,4 @@ Este proyecto usa [Apache-2.0](LICENSE) e incluye [NOTICE](NOTICE) y [Third-Part
 <!-- readme-section:status -->
 ## Estado de desarrollo
 
-Charterion está en active development. Un Release Candidate solo se considera stable tras superar repository verification, README i18n release gate y evidence-based review/promotion boundaries.
+Charterion está en desarrollo activo. Consulta la página de versiones disponibles.

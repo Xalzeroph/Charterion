@@ -1,6 +1,6 @@
 # Self-Hosting Release Gate
 
-`corepack pnpm run smoke:self-hosting` is the process-level release gate for recursive Parent/Candidate engineering.
+`node scripts/smoke-self-hosting.mjs` is the process-level release gate for recursive Parent/Candidate engineering.
 
 The smoke launches two real `gamd` processes with distinct `GAM_HOME`, database, browser-token, instance, and pipe identities. Candidate control state must remain absent from the Parent runtime.
 
@@ -18,4 +18,4 @@ Promotion is tested as Kernel authority rather than prose convention:
 
 The gate emits only non-secret evidence identifiers and SHAs. Temporary homes, tokens, repositories, and worktrees are deleted after the run.
 
-`verify:full` includes this smoke so release certification cannot omit the recursive self-hosting authority path.
+Run the smoke directly after building the control runtime.

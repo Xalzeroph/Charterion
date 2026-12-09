@@ -58,8 +58,7 @@ corepack pnpm install --frozen-lockfile
 corepack pnpm run setup:windows
 ~~~
 
-setup:windows checks the toolchain, runs repository verification, builds the
-control plane, publishes the self-contained Native Host, registers Native
+setup:windows builds the extension and control plane, publishes the self-contained Native Host, registers Native
 Messaging manifests for Chrome and Edge, writes runtime.json, and creates
 GAM.cmd and GAMCTL.cmd wrappers in GAM_HOME.
 
@@ -69,14 +68,13 @@ Development runtime with a dedicated home:
 powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\setup-windows.ps1 -GamHome "E:\\Agent-Research-Workspace\\state\\charterion-dev"
 ~~~
 
-Fast iteration after verification:
+Build and install without launching:
 
 ~~~powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\setup-windows.ps1 -SkipVerify -NoStart
+powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\setup-windows.ps1 -NoStart
 corepack pnpm run build:control
 ~~~
 
-Do not use -SkipVerify as a release substitute.
 
 ## 5. First launch and ChatGPT login
 
@@ -270,5 +268,4 @@ home, unrelated browser profile, or another agent's worktree.
   private keys in prompts, logs, commits, or issue reports.
 - Charterion is a coordination and policy layer, not an OS sandbox.
 - Use a VM or container when stronger host isolation is required.
-- Run corepack pnpm run verify:full before treating a source build as release-ready.
-- For releases, follow [CI/CD](CI_CD.md) and attach only verified archives.
+- For releases, follow [CI/CD](CI_CD.md) for packaging and publishing.

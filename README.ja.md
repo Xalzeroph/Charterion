@@ -179,16 +179,11 @@ Candidate は self-approve できず、promotion は exact parent/candidate SHA 
 <!-- readme-section:development -->
 ## 開発と検証
 
-変更は type check、architecture、unit/fault、smoke gate を通す必要があり、release では README i18n release gate も要求されます。
+ローカルで両方のランタイムをビルドし、動作を変更する際は必要に応じて既存のテストを実行します。
 
 ```powershell
-corepack pnpm run check
-corepack pnpm run check:control
-corepack pnpm run check:architecture
+corepack pnpm run build
 corepack pnpm test
-corepack pnpm run test:faults
-corepack pnpm run verify
-corepack pnpm run verify:full
 ```
 
 <!-- readme-section:repository-layout -->
@@ -198,7 +193,7 @@ corepack pnpm run verify:full
 src/            Browser extension runtime and typed policies
 control/        Deterministic Kernel, SQLite authority, RPC, leases, evidence
 native-host/    Chromium Native Messaging bridge
-scripts/        Build, verification, packaging, smoke, and Windows setup tools
+scripts/        Build, packaging, and Windows setup tools
 tests/          Browser/runtime/unit/fault tests
 docs/           Architecture and operational documentation
 ```
@@ -223,4 +218,4 @@ GAM は現在 `chatgpt.com` 上の ChatGPT Web に集中しています。Generi
 <!-- readme-section:status -->
 ## 開発状況
 
-Charterion は active development 中です。Release Candidate は repository verification、README i18n release gate、evidence-based review/promotion boundary を通過して初めて stable と扱われます。
+Charterion は開発中です。公開済みのバージョンはリリースページをご覧ください。

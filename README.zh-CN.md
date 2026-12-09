@@ -181,14 +181,11 @@ Parent 与 Candidate 的 repo、`GAM_HOME`、SQLite database、named pipe、brow
 <!-- readme-section:development -->
 ## 开发与验证
 
+在本地构建两个运行时；修改功能时按需运行现有测试。
+
 ```powershell
-corepack pnpm run check
-corepack pnpm run check:control
-corepack pnpm run check:architecture
+corepack pnpm run build
 corepack pnpm test
-corepack pnpm run test:faults
-corepack pnpm run verify
-corepack pnpm run verify:full
 ```
 
 <!-- readme-section:repository-layout -->
@@ -198,7 +195,7 @@ corepack pnpm run verify:full
 src/            Browser extension runtime and typed policies
 control/        Deterministic Kernel, SQLite authority, RPC, leases, evidence
 native-host/    Chromium Native Messaging bridge
-scripts/        Build, verification, packaging, smoke, and Windows setup tools
+scripts/        Build, packaging, and Windows setup tools
 tests/          Browser/runtime/unit/fault tests
 docs/           Architecture and operational documentation
 ```
@@ -223,4 +220,4 @@ GAM 当前专注于 **`chatgpt.com` 上的 ChatGPT Web**。通用 LLM API、托�
 <!-- readme-section:status -->
 ## 开发状态
 
-Charterion 仍在持续开发。任何 Release Candidate 都必须通过仓库验证套件、README i18n release gate，以及基于证据的独立审查/晋级边界，才能被视为稳定版本。
+Charterion 正在持续开发，已发布版本请参阅 Releases 页面。

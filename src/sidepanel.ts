@@ -36,6 +36,7 @@ let messages: ManagedMessage[] = [];
 let supervisorEnabled = false;
 let controlSnapshot: NativeControlSnapshot | undefined;
 let lastControlRefresh = 0;
+let controlRefreshTimer: number | undefined;
 let controlRefreshInFlight: Promise<void> | undefined;
 let controlRefreshPending = false;
 let controlRefreshPendingForce = false;
@@ -268,7 +269,8 @@ function renderTask(managed: ManagedTask): HTMLElement {
       button.type = 'button';
       button.textContent = decision === 'approve' ? 'Approve' : 'Reject';
       button.addEventListener('click', () => {
-        const reason = window.prompt(`Optional reason for ${decision}:`, '') ?? '';
+        const reason = window.prompt(`Optional reason for ${decision}:`, '');
+      if (reason === null) return;
         void request({ type: 'manager:decide-human-task', taskId: managed.task.id, decision, reason })
           .then(async () => { setStatus(taskStatus, `Human task ${decision}d.`); await refresh(); })
           .catch((error) => setStatus(taskStatus, String(error), true));
@@ -308,7 +310,8 @@ function renderTask(managed: ManagedTask): HTMLElement {
     skip.type = 'button';
     skip.textContent = 'Skip';
     skip.addEventListener('click', () => {
-      const reason = window.prompt('Optional skip reason:', '') ?? '';
+      const reason = window.prompt('Optional skip reason:', '');
+      if (reason === null) return;
       void request({ type: 'manager:skip-task', taskId: managed.task.id, reason })
         .then(async () => { setStatus(taskStatus, 'Task skipped.'); await refresh(); })
         .catch((error) => setStatus(taskStatus, String(error), true));
@@ -321,7 +324,8 @@ function renderTask(managed: ManagedTask): HTMLElement {
     cancel.type = 'button';
     cancel.textContent = 'Cancel';
     cancel.addEventListener('click', () => {
-      const reason = window.prompt('Optional cancellation reason:', '') ?? '';
+      const reason = window.prompt('Optional cancellation reason:', '');
+      if (reason === null) return;
       void request({ type: 'manager:cancel-task', taskId: managed.task.id, reason })
         .then(async () => { setStatus(taskStatus, 'Task orchestration cancelled.'); await refresh(); })
         .catch((error) => setStatus(taskStatus, String(error), true));
@@ -461,7 +465,6 @@ function renderControl(): void {
 
 async function refreshControlOnce(force = false): Promise<void> {
   const now = Date.now();
-  if (!force && now - lastControlRefresh < 2000) return;
   lastControlRefresh = now;
   try {
     const response = await request<{ snapshot: NativeControlSnapshot }>({ type: 'manager:control-snapshot' });
@@ -477,7 +480,19 @@ async function refreshControlOnce(force = false): Promise<void> {
 
 function refreshControl(force = false): Promise<void> {
   const now = Date.now();
-  if (!force && !controlRefreshInFlight && now - lastControlRefresh < 2000) return Promise.resolve();
+  if (!force && now - lastControlRefresh < 2000) {
+    if (controlRefreshTimer === undefined) {
+      controlRefreshTimer = window.setTimeout(() => {
+        controlRefreshTimer = undefined;
+        void refreshControl();
+      }, 2000 - (now - lastControlRefresh));
+    }
+    return controlRefreshInFlight ?? Promise.resolve();
+  }
+  if (controlRefreshTimer !== undefined) {
+    window.clearTimeout(controlRefreshTimer);
+    controlRefreshTimer = undefined;
+  }
   controlRefreshPending = true;
   controlRefreshPendingForce ||= force;
   if (controlRefreshInFlight) return controlRefreshInFlight;
@@ -495,28 +510,34 @@ function refreshControl(force = false): Promise<void> {
   return controlRefreshInFlight;
 }
 
-interface AgentCard {
-  conversationKey: string;
+interface RenderedCard {
   signature: string;
   node: HTMLElement;
 }
 
-let agentCards = new Map<number, AgentCard>();
-
-function renderAgents(): void {
-  const active = document.activeElement;
-  const next = new Map<number, AgentCard>();
-  let position = agentsRoot.firstElementChild;
-  for (const tab of tabs) {
-    const conversationKey = tab.snapshot.conversationKey;
-    const signature = JSON.stringify(tab);
-    const previous = agentCards.get(tab.tabId);
-    const editing = active instanceof HTMLInputElement && active.type !== 'checkbox' && previous?.node.contains(active);
-    const card = previous && previous.conversationKey === conversationKey && (previous.signature === signature || editing)
-      ? previous
-      : { conversationKey, signature, node: renderAgent(tab) };
-    next.set(tab.tabId, card);
-    if (card.node !== position) agentsRoot.insertBefore(card.node, position);
+function reconcileCards<T, K>(
+  root: HTMLElement,
+  items: readonly T[],
+  previous: Map<K, RenderedCard>,
+  keyOf: (item: T) => K,
+  signatureOf: (item: T) => string,
+  renderCard: (item: T) => HTMLElement,
+  preserve?: (item: T, card: RenderedCard) => boolean,
+): Map<K, RenderedCard> {
+  const next = new Map<K, RenderedCard>();
+  let position = root.firstElementChild;
+  for (const item of items) {
+    const key = keyOf(item);
+    const signature = signatureOf(item);
+    const old = previous.get(key);
+    const card = old && (old.signature === signature || preserve?.(item, old))
+      ? old : { signature, node: renderCard(item) };
+    if (old && card !== old && old.node.querySelector("details[open]")) {
+      const history = card.node.querySelector("details");
+      if (history) history.open = true;
+    }
+    next.set(key, card);
+    if (card.node !== position) root.insertBefore(card.node, position);
     position = card.node.nextElementSibling;
   }
   while (position) {
@@ -524,35 +545,52 @@ function renderAgents(): void {
     position = position.nextElementSibling;
     obsolete.remove();
   }
-  agentCards = next;
+  return next;
+}
+
+let agentCards = new Map<string, RenderedCard>();
+let taskCards = new Map<string, RenderedCard>();
+let messageCards = new Map<string, RenderedCard>();
+let graphSignature: string | undefined;
+let optionsSignature: string | undefined;
+
+function renderAgents(): void {
+  const active = document.activeElement;
+  agentCards = reconcileCards(agentsRoot, tabs, agentCards,
+    (tab) => JSON.stringify([tab.tabId, tab.snapshot.conversationKey]),
+    (tab) => JSON.stringify(tab), renderAgent,
+    (_tab, card) => active instanceof HTMLInputElement && active.type !== "checkbox" && card.node.contains(active));
   updateAgentSelection();
 }
 
 agentsRoot.addEventListener('focusout', () => queueMicrotask(renderAgents));
 
-function renderWithHistory(root: HTMLElement, cards: HTMLElement[]): void {
-  const expanded = new Set([...root.querySelectorAll<HTMLElement>('article[data-item-id]')]
-    .filter((card) => card.querySelector('details[open]'))
-    .map((card) => card.dataset.itemId));
-  for (const card of cards) {
-    if (!expanded.has(card.dataset.itemId)) continue;
-    const history = card.querySelector('details');
-    if (history) history.open = true;
-  }
-  root.replaceChildren(...cards);
-}
-
 function render(): void {
   renderAgents();
-  renderWithHistory(tasksRoot, tasks.map(renderTask));
-  renderWithHistory(messagesRoot, messages.map(renderMessage));
-  renderDag();
-  updateTaskEditorOptions();
+  taskCards = reconcileCards(tasksRoot, tasks, taskCards,
+    ({ task }) => task.id,
+    (item) => JSON.stringify([item, item.task.dependsOn.map(taskName), item.task.reviewTargetTaskId ? taskName(item.task.reviewTargetTaskId) : null]), renderTask);
+  messageCards = reconcileCards(messagesRoot, messages, messageCards,
+    ({ message }) => message.id,
+    (item) => JSON.stringify([item, item.message.taskId ? taskName(item.message.taskId) : null]), renderMessage);
+  const nextGraph = JSON.stringify(tasks.map(({ task, status }) => [task.id, task.title, status, task.dependsOn]));
+  if (nextGraph !== graphSignature) {
+    graphSignature = nextGraph;
+    renderDag();
+  }
+  const nextOptions = JSON.stringify(tasks.map(({ task, status }) => [task.id, task.title, status]));
+  if (nextOptions !== optionsSignature) {
+    optionsSignature = nextOptions;
+    updateTaskEditorOptions();
+  }
   emptyState.hidden = tabs.length !== 0;
-  const idle = tabs.filter((tab) => tab.snapshot.status === 'idle').length;
-  const generating = tabs.filter((tab) => tab.snapshot.status === 'generating').length;
-  const attention = tabs.filter((tab) => !['idle', 'generating'].includes(tab.snapshot.status)).length;
-  summary.textContent = `${tabs.length} open · ${idle} idle · ${generating} generating · ${attention} attention`;
+  let idle = 0;
+  let generating = 0;
+  for (const { snapshot } of tabs) {
+    if (snapshot.status === "idle") idle++;
+    else if (snapshot.status === "generating") generating++;
+  }
+  summary.textContent = tabs.length + " open · " + idle + " idle · " + generating + " generating · " + (tabs.length - idle - generating) + " attention";
 }
 
 let refreshInFlight: Promise<void> | undefined;
@@ -709,12 +747,20 @@ async function importState(): Promise<void> {
   }
 }
 
+function bindAction(id: string, action: () => Promise<void>): void {
+  const button = required<HTMLButtonElement>(id);
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    try { await action(); } finally { button.disabled = false; }
+  });
+}
+
 required<HTMLButtonElement>('refresh').addEventListener('click', () => { void refresh(); void refreshControl(true); });
-required<HTMLButtonElement>('send-selected').addEventListener('click', () => void sendSelected());
-required<HTMLButtonElement>('create-task').addEventListener('click', () => void createTask());
-required<HTMLButtonElement>('run-ready').addEventListener('click', () => void runReadyTasks());
-required<HTMLButtonElement>('export-state').addEventListener('click', () => void exportState());
-required<HTMLButtonElement>('import-state').addEventListener('click', () => void importState());
+bindAction('send-selected', sendSelected);
+bindAction('create-task', createTask);
+bindAction('run-ready', runReadyTasks);
+bindAction('export-state', exportState);
+bindAction('import-state', importState);
 required<HTMLInputElement>('supervisor-enabled').addEventListener('change', (event) => {
   void setSupervisorMode((event.currentTarget as HTMLInputElement).checked);
 });
@@ -841,6 +887,6 @@ async function queueMessage(): Promise<void> {
   }
 }
 
-required<HTMLButtonElement>('queue-message').addEventListener('click', () => void queueMessage());
+bindAction('queue-message', queueMessage);
 required<HTMLSelectElement>('message-target-kind').addEventListener('change', updateMessageTargetFields);
 updateMessageTargetFields();

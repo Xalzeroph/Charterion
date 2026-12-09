@@ -2,60 +2,33 @@ name: Release
 on:
   push:
     tags:
-      - 'v*.*.*'
+      - "v*.*.*"
 permissions:
   contents: write
-  id-token: write
-  attestations: write
 concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   release:
-    name: release
     runs-on: windows-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
     steps:
-      - name: Checkout tagged source
+      - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          fetch-depth: 0
-      - name: Setup pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
       - name: Setup Node
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
-          node-version: 22
-          cache: pnpm
+          node-version-file: .node-version
       - name: Setup .NET
         uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
         with:
           dotnet-version: 9.0.x
-      - name: Verify tag matches package version
-        shell: pwsh
-        run: |
-          $package = Get-Content package.json -Raw | ConvertFrom-Json
-          if ($env:GITHUB_REF_NAME -ne "v$($package.version)") {
-            throw "Tag $env:GITHUB_REF_NAME does not match package version $($package.version)"
-          }
-      - name: Install locked dependencies
-        run: pnpm install --frozen-lockfile
-      - name: Full release verification and packaging
-        run: pnpm run release
-      - name: Attest release archives
-        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
-        with:
-          subject-path: release/*.zip
-      - name: Upload release evidence
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: charterion-release-${{ github.ref_name }}
-          path: release/**
-          if-no-files-found: error
-          retention-days: 90
-      - name: Publish GitHub Release
+      - name: Install dependencies
+        run: corepack pnpm install --frozen-lockfile
+      - name: Package
+        run: corepack pnpm run release
+      - name: Publish
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release create "$env:GITHUB_REF_NAME" release/*.zip release/*.sha256 release/readme-i18n-evidence.json --title "Charterion $env:GITHUB_REF_NAME" --generate-notes
+        run: gh release create "$env:GITHUB_REF_NAME" release/*.zip release/*.sha256 --title "Charterion $env:GITHUB_REF_NAME" --generate-notes

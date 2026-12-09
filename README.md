@@ -183,14 +183,11 @@ Parent and Candidate runtime identities must remain distinct across repository, 
 <!-- readme-section:development -->
 ## Development
 
+Build both runtimes locally. Run the existing tests when working on behavior.
+
 ```powershell
-corepack pnpm run check
-corepack pnpm run check:control
-corepack pnpm run check:architecture
+corepack pnpm run build
 corepack pnpm test
-corepack pnpm run test:faults
-corepack pnpm run verify
-corepack pnpm run verify:full
 ```
 
 <!-- readme-section:repository-layout -->
@@ -200,7 +197,7 @@ corepack pnpm run verify:full
 src/            Browser extension runtime and typed policies
 control/        Deterministic Kernel, SQLite authority, RPC, leases, evidence
 native-host/    Chromium Native Messaging bridge
-scripts/        Build, verification, packaging, smoke, and Windows setup tools
+scripts/        Build, packaging, and Windows setup tools
 tests/          Browser/runtime/unit/fault tests
 docs/           Architecture and operational documentation
 ```
@@ -227,4 +224,4 @@ Licensed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) and [Third-Party Noti
 <!-- readme-section:status -->
 ## Development status
 
-Charterion is under active development. Release candidates must pass the repository verification suite, README i18n release gate, and evidence-based review/promotion boundaries before they are treated as stable.
+Charterion is under active development. See the releases page for available versions.

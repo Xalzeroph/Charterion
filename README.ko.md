@@ -179,16 +179,11 @@ Candidate는 self-approve할 수 없고 promotion은 exact parent/candidate SHA�
 <!-- readme-section:development -->
 ## 개발 및 검증
 
-변경은 type check, architecture, unit/fault, smoke gate를 통과해야 하며 release 시 README i18n release gate가 추가됩니다.
+로컬에서 두 런타임을 빌드하고 동작 변경 시 필요에 따라 기존 테스트를 실행합니다.
 
 ```powershell
-corepack pnpm run check
-corepack pnpm run check:control
-corepack pnpm run check:architecture
+corepack pnpm run build
 corepack pnpm test
-corepack pnpm run test:faults
-corepack pnpm run verify
-corepack pnpm run verify:full
 ```
 
 <!-- readme-section:repository-layout -->
@@ -198,7 +193,7 @@ corepack pnpm run verify:full
 src/            Browser extension runtime and typed policies
 control/        Deterministic Kernel, SQLite authority, RPC, leases, evidence
 native-host/    Chromium Native Messaging bridge
-scripts/        Build, verification, packaging, smoke, and Windows setup tools
+scripts/        Build, packaging, and Windows setup tools
 tests/          Browser/runtime/unit/fault tests
 docs/           Architecture and operational documentation
 ```
@@ -223,4 +218,4 @@ GAM은 현재 `chatgpt.com`의 ChatGPT Web에 집중합니다. Generic LLM API, 
 <!-- readme-section:status -->
 ## 개발 상태
 
-Charterion는 active development 상태입니다. Release Candidate는 repository verification, README i18n release gate, evidence-based review/promotion boundary를 통과한 뒤에만 stable로 취급됩니다.
+Charterion은 활발히 개발 중입니다. 공개 버전은 릴리스 페이지에서 확인하세요.

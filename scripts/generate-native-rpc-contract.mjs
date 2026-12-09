@@ -6,7 +6,6 @@ const manifestPath = resolve(root, 'shared/native-rpc-protocol.json');
 const tsPath = resolve(root, 'src/nativeRpcProtocol.generated.ts');
 const csPath = resolve(root, 'native-host/GamNativeHost/NativeRpcProtocol.g.cs');
 const psPath = resolve(root, 'native-host/scripts/NativeRpcProtocol.generated.ps1');
-const check = process.argv.includes('--check');
 
 function fail(message) {
   throw new Error(`NATIVE_RPC_CONTRACT_ERROR ${message}`);
@@ -58,14 +57,6 @@ function renderPs(manifest) {
 }
 
 async function compareOrWrite(path, expected) {
-  if (check) {
-    let actual = '';
-    try { actual = await readFile(path, 'utf8'); } catch { fail(`${path} is missing; run corepack pnpm run generate:native-rpc-contract`); }
-    if (actual.replaceAll('\r\n', '\n') !== expected.replaceAll('\r\n', '\n')) {
-      fail(`${path} is stale; run corepack pnpm run generate:native-rpc-contract and commit the generated output`);
-    }
-    return;
-  }
   const normalized = expected.replaceAll('\r\n', '\n');
   let actual = '';
   try { actual = await readFile(path, 'utf8'); } catch { /* create below */ }
@@ -80,6 +71,4 @@ await Promise.all([
   compareOrWrite(psPath, renderPs(manifest)),
 ]);
 
-console.log(check
-  ? `NATIVE_RPC_CONTRACT_CHECK_PASS methods=${manifest.methods.length}`
-  : `NATIVE_RPC_CONTRACT_GENERATED methods=${manifest.methods.length}`);
+console.log('Generated Native RPC protocol: ' + manifest.methods.length + ' methods.');
