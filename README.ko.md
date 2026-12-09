@@ -1,14 +1,16 @@
-# Charterion: Open-Source Multi-Agent Engineering Control Plane for ChatGPT Web Agents
+# Charterion
 
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Chromium](https://img.shields.io/badge/Chromium-Manifest%20V3-4285F4.svg)](manifest.json)
-[![Version](https://img.shields.io/badge/version-0.5.0-2ea44f.svg)](manifest.json)
+[![Version](https://img.shields.io/badge/version-0.6.0-2ea44f.svg)](manifest.json)
 [![ChatGPT Web](https://img.shields.io/badge/target-ChatGPT%20Web-111111.svg)](https://chatgpt.com/)
-[![Latest Release](https://img.shields.io/github/v/release/Xalzeroph/Charterion?display_name=tag)](https://github.com/Xalzeroph/Charterion/releases/latest)
+[![Development releases](https://img.shields.io/badge/status-in%20development-orange.svg)](https://github.com/Xalzeroph/Charterion/releases)
 
 <!-- readme-i18n:navigation:start -->
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <strong>한국어</strong> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ru.md">Русский</a></p>
 <!-- readme-i18n:navigation:end -->
+
+> **개발 상태:** Charterion은 현재 개발 중입니다. 기능, 인터페이스 및 설치 절차는 변경될 수 있습니다. 공개 릴리스는 개발 빌드이며 안정 버전이 아닙니다.
 
 **여러 ChatGPT Web 대화를 지속적이고 역할 기반인 Agent 조직으로 운영하기 위한 로컬 우선 엔지니어링 control plane.**
 
@@ -22,6 +24,34 @@
 Charterion는 여러 ChatGPT Web 대화를 지속적인 engineering Worker로 관리하고, 로컬 deterministic Kernel이 Agent identity, Project, Git, lease, capability, evidence, review, recovery state를 보존합니다. 브라우저 tab은 교체 가능한 runtime surface이며 Agent의 Source of Truth가 아닙니다.
 
 GAM은 단순한 tab 자동화 도구보다 작은 소프트웨어 회사에 가깝게 동작하도록 설계되었습니다. Worker는 격리된 scope에서 작업하고 Supervisor는 exact evidence를 검토하며 Kernel이 authority boundary를 강제합니다.
+
+<!-- readme-section:quick-start -->
+## 빠른 시작
+
+일상적인 사용은 [최신 릴리스](https://github.com/Xalzeroph/Charterion/releases)와 배포 가이드에서 시작하세요. 개발하거나 변경 사항을 평가할 때는 소스에서 빌드합니다.
+
+현재 Native Messaging deployment path는 Windows를 주 대상으로 합니다.
+
+- Windows 10/11
+- Node.js 22.22.2+
+- Chrome 또는 Microsoft Edge(Chromium)
+- .NET 9 SDK/runtime(Native Host를 source build할 때만 필요)
+
+```powershell
+corepack pnpm install --frozen-lockfile
+corepack pnpm run setup:windows
+```
+
+```powershell
+GAM.cmd status --json
+GAM.cmd start --json
+GAM.cmd open "My Project" --json
+GAM.cmd doctor --json
+```
+
+`GAM.cmd`는 전용 Chromium profile을 사용하고 local Kernel을 idempotent하게 시작합니다. 사용자는 공식 `chatgpt.com`에 직접 로그인하며 GAM은 password, MFA secret, cookie, account token을 저장하지 않고 OpenAI API key도 필요하지 않습니다.
+
+For the complete local, source, release, and Remote Desktop Commander deployment procedure, see [Deployment Guide](https://github.com/Xalzeroph/Charterion/blob/main/docs/DEPLOYMENT.md).
 
 <!-- readme-section:capabilities -->
 ## 핵심 기능
@@ -136,33 +166,6 @@ GAM은 Parent → isolated Candidate → evidence-gated promotion 구조를 지�
 
 Candidate는 self-approve할 수 없고 promotion은 exact parent/candidate SHA와 독립 evidence를 요구하며 reject-preserve 및 replay/crash convergence를 유지합니다.
 
-<!-- readme-section:quick-start -->
-## 빠른 시작
-
-현재 Native Messaging deployment path는 Windows를 주 대상으로 합니다.
-
-- Windows 10/11
-- Node.js 22+
-- Chrome 또는 Microsoft Edge(Chromium)
-- .NET 9 SDK/runtime(Native Host를 source build할 때만 필요)
-
-```powershell
-npm install
-npm run verify:full
-npm run setup:windows
-```
-
-```powershell
-GAM.cmd status --json
-GAM.cmd start --json
-GAM.cmd open "My Project" --json
-GAM.cmd doctor --json
-```
-
-`GAM.cmd`는 전용 Chromium profile을 사용하고 local Kernel을 idempotent하게 시작합니다. 사용자는 공식 `chatgpt.com`에 직접 로그인하며 GAM은 password, MFA secret, cookie, account token을 저장하지 않고 OpenAI API key도 필요하지 않습니다.
-
-For the complete local, source, release, and Remote Desktop Commander deployment procedure, see [Deployment Guide](https://github.com/Xalzeroph/Charterion/blob/main/docs/DEPLOYMENT.md).
-
 <!-- readme-section:security -->
 ## 보안 경계
 
@@ -178,16 +181,11 @@ For the complete local, source, release, and Remote Desktop Commander deployment
 <!-- readme-section:development -->
 ## 개발 및 검증
 
-변경은 type check, architecture, unit/fault, smoke gate를 통과해야 하며 release 시 README i18n release gate가 추가됩니다.
+로컬에서 두 런타임을 빌드하고 동작 변경 시 필요에 따라 기존 테스트를 실행합니다.
 
 ```powershell
-npm run check
-npm run check:control
-npm run check:architecture
-npm test
-npm run test:faults
-npm run verify
-npm run verify:full
+corepack pnpm run build
+corepack pnpm test
 ```
 
 <!-- readme-section:repository-layout -->
@@ -197,7 +195,7 @@ npm run verify:full
 src/            Browser extension runtime and typed policies
 control/        Deterministic Kernel, SQLite authority, RPC, leases, evidence
 native-host/    Chromium Native Messaging bridge
-scripts/        Build, verification, packaging, smoke, and Windows setup tools
+scripts/        Build, packaging, and Windows setup tools
 tests/          Browser/runtime/unit/fault tests
 docs/           Architecture and operational documentation
 ```
@@ -222,4 +220,4 @@ GAM은 현재 `chatgpt.com`의 ChatGPT Web에 집중합니다. Generic LLM API, 
 <!-- readme-section:status -->
 ## 개발 상태
 
-Charterion는 active development 상태입니다. Release Candidate는 repository verification, README i18n release gate, evidence-based review/promotion boundary를 통과한 뒤에만 stable로 취급됩니다.
+Charterion은 활발히 개발 중입니다. 공개 버전은 릴리스 페이지에서 확인하세요.

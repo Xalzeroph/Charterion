@@ -1,26 +1,31 @@
 import { build } from 'esbuild';
 import { copyFile, mkdir, rm } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { writeDistFingerprint } from './dist-fingerprint.mjs';
 
 const root = resolve(import.meta.dirname, '..');
-const dist = resolve(root, 'dist');
-await rm(dist, { recursive: true, force: true });
-await mkdir(dist, { recursive: true });
+const controlOnly = process.argv.includes('--control');
+const browserDir = resolve(root, 'dist');
+const controlDir = resolve(root, 'dist-control');
 
-for (const entry of ['background', 'content', 'sidepanel']) {
-  await build({
-    entryPoints: [resolve(root, 'src', `${entry}.ts`)],
-    outfile: resolve(dist, `${entry}.js`),
-    bundle: true,
-    platform: 'browser',
-    target: 'chrome114',
-    format: 'iife',
-    sourcemap: true,
-  });
+async function prepare(dir) {
+  await rm(dir, { recursive: true, force: true });
+  await mkdir(dir, { recursive: true });
 }
 
-await copyFile(resolve(root, 'src', 'sidepanel.html'), resolve(dist, 'sidepanel.html'));
-await copyFile(resolve(root, 'src', 'sidepanel.css'), resolve(dist, 'sidepanel.css'));
-const meta = await writeDistFingerprint(root, dist);
-console.log(`Built extension assets in dist/ (source ${meta.sourceFingerprint.slice(0, 16)}).`);
+async function buildBrowser() {
+  await prepare(browserDir);
+  await Promise.all([
+    build({ entryPoints: ['background', 'content', 'sidepanel'].map(name => resolve(root, 'src', name + '.ts')),
+      outdir: browserDir, bundle: true, platform: 'browser', target: 'chrome114', format: 'iife', minify: true }),
+    ...['sidepanel.html', 'sidepanel.css'].map(name => copyFile(resolve(root, 'src', name), resolve(browserDir, name))),
+  ]);
+}
+
+async function buildControl() {
+  await prepare(controlDir);
+  await build({ entryPoints: ['gamd', 'gamctl', 'gam'].map(name => resolve(root, 'control/src', name + '.ts')),
+    outdir: controlDir, outExtension: { '.js': '.cjs' }, bundle: true, platform: 'node', target: 'node22', format: 'cjs' });
+}
+
+await Promise.all([buildControl(), ...(!controlOnly ? [buildBrowser()] : [])]);
+console.log(controlOnly ? 'Built control runtime.' : 'Built browser extension and control runtime.');

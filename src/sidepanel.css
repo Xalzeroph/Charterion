@@ -3,10 +3,17 @@
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background: Canvas;
   color: CanvasText;
+  --border: color-mix(in srgb, CanvasText 18%, Canvas);
+  --muted-text: color-mix(in srgb, CanvasText 74%, Canvas);
+  --accent: light-dark(#195ac7, #91b9ff);
+  --on-accent: light-dark(#fff, #102548);
+  --error-text: light-dark(#a51e29, #ff9c9c);
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+body { margin: 0; min-width: 0; }
 button, input, textarea, select { font: inherit; }
 button { cursor: pointer; }
 
@@ -28,6 +35,13 @@ h1 { font-size: 16px; }
 h2 { font-size: 14px; }
 .topbar p { margin-top: 3px; font-size: 12px; opacity: .7; }
 main { padding: 14px; }
+.workspace-nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 14px; border-bottom: 1px solid var(--border); }
+.workspace-nav a { padding: 5px 8px; color: var(--accent); text-decoration: none; font-size: 12px; border-radius: 5px; }
+.workspace-nav a:hover { background: color-mix(in srgb, var(--accent) 12%, Canvas); }
+main > [id] { scroll-margin-top: 86px; }
+.agent-section { margin-bottom: 20px; }
+.state-editor > summary { cursor: pointer; font-size: 13px; font-weight: 650; }
+.state-editor[open] > summary { margin-bottom: 12px; }
 .composer-card, .agent-card {
   border: 1px solid color-mix(in srgb, CanvasText 16%, transparent);
   border-radius: 12px;
@@ -57,9 +71,11 @@ input, select { padding: 7px 8px; }
 .toggle input { width: auto; }
 .section-heading { justify-content: space-between; margin: 0 2px 8px; }
 button { border: 1px solid color-mix(in srgb, CanvasText 22%, transparent); border-radius: 8px; padding: 7px 10px; background: Canvas; color: CanvasText; }
-button.primary { font-weight: 650; }
+button { min-height: 36px; }
+button:not(:disabled):hover { border-color: var(--accent); }
+button.primary { font-weight: 650; background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 button:disabled { cursor: not-allowed; opacity: .55; }
-.task-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.task-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .task-form-grid label { font-size: 11px; opacity: .8; }
 .task-form-grid .wide { grid-column: 1 / -1; }
 .tasks { display: grid; gap: 8px; margin-top: 12px; }
@@ -77,10 +93,10 @@ button:disabled { cursor: not-allowed; opacity: .55; }
 .task-deps, .task-instruction, .task-error { margin-top: 7px; font-size: 11px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .task-actions { display: flex; justify-content: flex-end; margin-top: 7px; }
 .task-deps { opacity: .65; }
-.task-error { color: #c62828; }
+.task-error { color: var(--error-text); }
 .task-review, .task-review-remediation { margin-top: 7px; font-size: 11px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .task-review-pass { font-weight: 650; }
-.task-review-fail, .task-review-remediation { color: #c62828; }
+.task-review-fail, .task-review-remediation { color: var(--error-text); }
 .agents { display: grid; gap: 10px; }
 .agent-card { padding: 11px; }
 .agent-head { align-items: flex-start; }
@@ -94,17 +110,17 @@ button:disabled { cursor: not-allowed; opacity: .55; }
 .status-unavailable, .status-unknown { background: color-mix(in srgb, #777 18%, Canvas); }
 .status-blocked, .status-error { background: color-mix(in srgb, #c62828 18%, Canvas); }
 .status-unauthorized { background: color-mix(in srgb, #b26a00 18%, Canvas); }
-.binding-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.binding-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
 .binding-grid label { font-size: 11px; opacity: .75; }
 .binding-grid .wide { grid-column: 1 / -1; }
 .latest { margin-top: 10px; padding: 8px; max-height: 120px; overflow: auto; white-space: pre-wrap; font-size: 12px; border-radius: 8px; background: color-mix(in srgb, CanvasText 5%, Canvas); }
 .attempt { margin-top: 8px; font-size: 11px; opacity: .78; overflow-wrap: anywhere; }
-.attempt-failed, .attempt-uncertain { color: #c62828; opacity: 1; }
+.attempt-failed, .attempt-uncertain { color: var(--error-text); opacity: 1; }
 .attempt-reply-observed { font-weight: 650; }
 .agent-actions { margin-top: 9px; justify-content: flex-end; }
 .muted { font-size: 12px; opacity: .68; }
 .empty { padding: 24px 12px; text-align: center; opacity: .7; }
-.error { color: #c62828; }
+.error { color: var(--error-text); }
 
 @media (max-width: 380px) {
   .binding-grid, .task-form-grid { grid-template-columns: 1fr; }
@@ -123,7 +139,7 @@ button:disabled { cursor: not-allowed; opacity: .55; }
 .history-failed, .history-uncertain { border-left: 3px solid #c62828; }
 .history-reply-observed { border-left: 3px solid #28a745; }
 .task-human { margin-top: 7px; font-size: 11px; font-weight: 650; }
-.task-human-reject { color: #c62828; }
+.task-human-reject { color: var(--error-text); }
 .task-state-waiting-human { background: color-mix(in srgb, #1565c0 18%, Canvas); }
 .task-state-rejected { background: color-mix(in srgb, #c62828 18%, Canvas); }
 #task-deps { min-height: 96px; }
@@ -142,13 +158,13 @@ button:disabled { cursor: not-allowed; opacity: .55; }
 .message-actions { margin-top: 7px; justify-content: flex-end; }
 
 .control-projects { display: grid; gap: 8px; }
-.control-project-card { display: grid; gap: 4px; padding: 9px; border: 1px solid var(--border, #d9d9d9); border-radius: 8px; }
+.control-project-card { display: grid; gap: 4px; padding: 9px; border: 1px solid var(--border); border-radius: 8px; }
 .control-project-card strong { font-size: 13px; }
-.control-project-card small { color: #666; line-height: 1.35; }
+.control-project-card small { color: var(--muted-text); line-height: 1.35; }
 .control-project-path { overflow-wrap: anywhere; font-size: 11px; }
 
-.control-change-row { padding-top: 4px; border-top: 1px dashed var(--border, #d9d9d9); color: #555; font-size: 11px; line-height: 1.35; overflow-wrap: anywhere; }
+.control-change-row { padding-top: 4px; border-top: 1px dashed var(--border); color: var(--muted-text); font-size: 11px; line-height: 1.35; overflow-wrap: anywhere; }
 
-.control-agent-row { font-size: 11px; color: #555; padding: 3px 0; overflow-wrap: anywhere; }
+.control-agent-row { font-size: 11px; color: var(--muted-text); padding: 3px 0; overflow-wrap: anywhere; }
 
 .control-request-row { font-size: 11px; padding: 4px 0; font-weight: 600; overflow-wrap: anywhere; }

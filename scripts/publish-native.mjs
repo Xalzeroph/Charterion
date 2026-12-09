@@ -7,13 +7,14 @@ const cacheRoot = resolve(process.env.GAM_BUILD_CACHE || join(root, '.build-cach
 const nugetPackages = join(cacheRoot, 'nuget-packages');
 const nugetHttp = join(cacheRoot, 'nuget-http');
 const temp = join(cacheRoot, 'tmp');
+const cliHome = join(cacheRoot, 'dotnet-home');
 const out = join(root, 'dist-native-host');
-for (const dir of [cacheRoot, nugetPackages, nugetHttp, temp]) mkdirSync(dir, { recursive: true });
+for (const dir of [cacheRoot, nugetPackages, nugetHttp, temp, cliHome]) mkdirSync(dir, { recursive: true });
 rmSync(out, { recursive: true, force: true });
 const args = ['publish', 'native-host/GamNativeHost/GamNativeHost.csproj', '-c', 'Release', '-r', 'win-x64', '--self-contained', 'true', '-p:PublishSingleFile=true', '-o', out];
 const result = spawnSync('dotnet', args, {
   cwd: root, stdio: 'inherit', windowsHide: true,
-  env: { ...process.env, NUGET_PACKAGES: nugetPackages, NUGET_HTTP_CACHE_PATH: nugetHttp, TEMP: temp, TMP: temp },
+  env: { ...process.env, NUGET_PACKAGES: nugetPackages, NUGET_HTTP_CACHE_PATH: nugetHttp, DOTNET_CLI_HOME: cliHome, DOTNET_CLI_TELEMETRY_OPTOUT: "1", TEMP: temp, TMP: temp },
 });
 if (result.error) throw result.error;
 if (result.status !== 0) process.exit(result.status ?? 1);

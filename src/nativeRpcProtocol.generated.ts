@@ -1,5 +1,5 @@
 // GENERATED FILE. Source: shared/native-rpc-protocol.json
-// Run: npm run generate:native-rpc-contract
+// Run: corepack pnpm run generate:native-rpc-contract
 
 export const NATIVE_CONTROL_HOST = "com.charterion.control" as const;
 export const NATIVE_MAX_MESSAGE_BYTES = 1048576 as const;

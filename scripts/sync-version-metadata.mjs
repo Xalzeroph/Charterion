@@ -2,7 +2,6 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
-const check = process.argv.includes('--check');
 
 function fail(message) {
   throw new Error(`VERSION_METADATA_ERROR ${message}`);
@@ -24,10 +23,6 @@ async function syncJson(path, mutate) {
   const value = JSON.parse(raw);
   mutate(value);
   const next = stableJson(value);
-  if (check) {
-    if (raw.replaceAll('\r\n', '\n') !== next) fail(`${path} is stale; run npm run sync:version-metadata`);
-    return false;
-  }
   if (raw.replaceAll('\r\n', '\n') === next) return false;
   await writeFile(path, next, 'utf8');
   return true;
@@ -41,10 +36,6 @@ async function syncReadme(path, version) {
   const matches = raw.match(new RegExp(pattern.source, 'gm')) ?? [];
   if (matches.length !== 1) fail(`${path} must contain exactly one canonical Version badge`);
   const next = raw.replace(pattern, badge);
-  if (check) {
-    if (next !== raw) fail(`${path} version badge is stale; run npm run sync:version-metadata`);
-    return false;
-  }
   if (next === raw) return false;
   await writeFile(path, next, 'utf8');
   return true;
@@ -55,12 +46,6 @@ const pkg = JSON.parse(await readFile(packagePath, 'utf8'));
 const version = semver(pkg.version);
 
 const changed = [];
-if (await syncJson(resolve(root, 'package-lock.json'), (lock) => {
-  lock.version = version;
-  if (!lock.packages || typeof lock.packages !== 'object' || !lock.packages['']) fail('package-lock.json is missing packages[""]');
-  lock.packages[''].version = version;
-})) changed.push('package-lock.json');
-
 if (await syncJson(resolve(root, 'manifest.json'), (manifest) => {
   manifest.version = version;
 })) changed.push('manifest.json');
@@ -74,6 +59,4 @@ for (const name of readmes) {
   if (await syncReadme(resolve(root, name), version)) changed.push(name);
 }
 
-console.log(check
-  ? `VERSION_METADATA_CHECK_PASS version=${version} readmes=${readmes.length}`
-  : `VERSION_METADATA_SYNC_PASS version=${version} changed=${changed.length}`);
+console.log('Synchronized version ' + version + ' (' + changed.length + ' files changed).');

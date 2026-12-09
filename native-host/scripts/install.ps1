@@ -13,7 +13,7 @@ if ($ExtensionId -notmatch '^[a-p]{32}$') { throw 'ExtensionId must be a 32-char
 if ($InstanceId -notmatch '^[0-9a-f]{16}$') { throw 'InstanceId must be a 16-character lowercase hex id.' }
 if ([string]::IsNullOrWhiteSpace($PipeName)) { throw 'PipeName is required.' }
 $sourceExe = Join-Path $PublishDir 'GamNativeHost.exe'
-if (-not (Test-Path $sourceExe)) { throw "Native host executable not found at $sourceExe. Run npm run publish:native first." }
+if (-not (Test-Path $sourceExe)) { throw "Native host executable not found at $sourceExe. Run corepack pnpm run publish:native first." }
 $installDir = Join-Path $GamHome 'native-host'
 New-Item -ItemType Directory -Force -Path $GamHome, $installDir | Out-Null
 $browserTokenPath = Join-Path $GamHome 'browser.token'

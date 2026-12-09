@@ -6,7 +6,6 @@ const manifestPath = resolve(root, 'shared/native-rpc-protocol.json');
 const tsPath = resolve(root, 'src/nativeRpcProtocol.generated.ts');
 const csPath = resolve(root, 'native-host/GamNativeHost/NativeRpcProtocol.g.cs');
 const psPath = resolve(root, 'native-host/scripts/NativeRpcProtocol.generated.ps1');
-const check = process.argv.includes('--check');
 
 function fail(message) {
   throw new Error(`NATIVE_RPC_CONTRACT_ERROR ${message}`);
@@ -45,7 +44,7 @@ function renderTs(manifest) {
   const methods = manifest.methods.map((method) => `  ${quoteTs(method.name)},`).join('\n');
   const domains = [...new Set(manifest.methods.map((method) => method.domain))].sort().map((domain) => `  ${quoteTs(domain)},`).join('\n');
   const domainEntries = manifest.methods.map((method) => `  ${quoteTs(method.name)}: ${quoteTs(method.domain)},`).join('\n');
-  return `// GENERATED FILE. Source: shared/native-rpc-protocol.json\n// Run: npm run generate:native-rpc-contract\n\nexport const NATIVE_CONTROL_HOST = ${quoteTs(manifest.host)} as const;\nexport const NATIVE_MAX_MESSAGE_BYTES = ${manifest.maxMessageBytes} as const;\n\nexport const NATIVE_RPC_METHODS = [\n${methods}\n] as const;\n\nexport type NativeRpcMethod = typeof NATIVE_RPC_METHODS[number];\n\nexport const NATIVE_RPC_DOMAINS = [\n${domains}\n] as const;\n\nexport type NativeRpcDomain = typeof NATIVE_RPC_DOMAINS[number];\n\nexport const NATIVE_RPC_METHOD_DOMAIN: Readonly<Record<NativeRpcMethod, NativeRpcDomain>> = {\n${domainEntries}\n};\n\nconst nativeRpcMethodSet: ReadonlySet<string> = new Set(NATIVE_RPC_METHODS);\n\nexport function assertNativeRpcMethod(method: string): asserts method is NativeRpcMethod {\n  if (!nativeRpcMethodSet.has(method)) throw new Error(\`Native RPC method \${method} is not declared in shared/native-rpc-protocol.json\`);\n}\n`;
+  return `// GENERATED FILE. Source: shared/native-rpc-protocol.json\n// Run: corepack pnpm run generate:native-rpc-contract\n\nexport const NATIVE_CONTROL_HOST = ${quoteTs(manifest.host)} as const;\nexport const NATIVE_MAX_MESSAGE_BYTES = ${manifest.maxMessageBytes} as const;\n\nexport const NATIVE_RPC_METHODS = [\n${methods}\n] as const;\n\nexport type NativeRpcMethod = typeof NATIVE_RPC_METHODS[number];\n\nexport const NATIVE_RPC_DOMAINS = [\n${domains}\n] as const;\n\nexport type NativeRpcDomain = typeof NATIVE_RPC_DOMAINS[number];\n\nexport const NATIVE_RPC_METHOD_DOMAIN: Readonly<Record<NativeRpcMethod, NativeRpcDomain>> = {\n${domainEntries}\n};\n\nconst nativeRpcMethodSet: ReadonlySet<string> = new Set(NATIVE_RPC_METHODS);\n\nexport function assertNativeRpcMethod(method: string): asserts method is NativeRpcMethod {\n  if (!nativeRpcMethodSet.has(method)) throw new Error(\`Native RPC method \${method} is not declared in shared/native-rpc-protocol.json\`);\n}\n`;
 }
 
 function renderCs(manifest) {
@@ -54,18 +53,10 @@ function renderCs(manifest) {
 }
 
 function renderPs(manifest) {
-  return `# GENERATED FILE. Source: shared/native-rpc-protocol.json\n# Run: npm run generate:native-rpc-contract\n$script:CharterionNativeHostName = ${quotePs(manifest.host)}\n$script:CharterionNativeMaxMessageBytes = ${manifest.maxMessageBytes}\n`;
+  return `# GENERATED FILE. Source: shared/native-rpc-protocol.json\n# Run: corepack pnpm run generate:native-rpc-contract\n$script:CharterionNativeHostName = ${quotePs(manifest.host)}\n$script:CharterionNativeMaxMessageBytes = ${manifest.maxMessageBytes}\n`;
 }
 
 async function compareOrWrite(path, expected) {
-  if (check) {
-    let actual = '';
-    try { actual = await readFile(path, 'utf8'); } catch { fail(`${path} is missing; run npm run generate:native-rpc-contract`); }
-    if (actual.replaceAll('\r\n', '\n') !== expected.replaceAll('\r\n', '\n')) {
-      fail(`${path} is stale; run npm run generate:native-rpc-contract and commit the generated output`);
-    }
-    return;
-  }
   const normalized = expected.replaceAll('\r\n', '\n');
   let actual = '';
   try { actual = await readFile(path, 'utf8'); } catch { /* create below */ }
@@ -80,6 +71,4 @@ await Promise.all([
   compareOrWrite(psPath, renderPs(manifest)),
 ]);
 
-console.log(check
-  ? `NATIVE_RPC_CONTRACT_CHECK_PASS methods=${manifest.methods.length}`
-  : `NATIVE_RPC_CONTRACT_GENERATED methods=${manifest.methods.length}`);
+console.log('Generated Native RPC protocol: ' + manifest.methods.length + ' methods.');

@@ -1,14 +1,16 @@
-# Charterion: Open-Source Multi-Agent Engineering Control Plane for ChatGPT Web Agents
+# Charterion
 
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Chromium](https://img.shields.io/badge/Chromium-Manifest%20V3-4285F4.svg)](manifest.json)
-[![Version](https://img.shields.io/badge/version-0.5.0-2ea44f.svg)](manifest.json)
+[![Version](https://img.shields.io/badge/version-0.6.0-2ea44f.svg)](manifest.json)
 [![ChatGPT Web](https://img.shields.io/badge/target-ChatGPT%20Web-111111.svg)](https://chatgpt.com/)
-[![Latest Release](https://img.shields.io/github/v/release/Xalzeroph/Charterion?display_name=tag)](https://github.com/Xalzeroph/Charterion/releases/latest)
+[![Development releases](https://img.shields.io/badge/status-in%20development-orange.svg)](https://github.com/Xalzeroph/Charterion/releases)
 
 <!-- readme-i18n:navigation:start -->
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <strong>繁體中文</strong> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ru.md">Русский</a></p>
 <!-- readme-i18n:navigation:end -->
+
+> **開發狀態：** Charterion 仍在積極開發中，功能、介面與安裝流程仍會調整。目前發行版屬於開發版本，尚非正式穩定版。
 
 **一個本地優先的工程控制平面，把多個 ChatGPT Web 對話組織成持久、基於角色的 Agent 團隊。**
 
@@ -22,6 +24,34 @@
 Charterion把多個 ChatGPT Web 對話管理成持久工程 Worker，並由本地 deterministic Kernel 保存 Agent 身分、專案、Git、lease、capability、evidence、review 與 recovery state。瀏覽器 tab 是可替換的 runtime surface，不是 Agent 的 Source of Truth。
 
 GAM 的目標更接近小型軟體公司，而不是 tab 自動化器：Worker 在隔離 scope 內工作，Supervisor 審查 exact evidence，Kernel 強制 authority boundary。
+
+<!-- readme-section:quick-start -->
+## 快速開始
+
+日常使用請從[最新發行版](https://github.com/Xalzeroph/Charterion/releases)開始，並參照部署指南。開發或評估程式碼變更時再從原始碼建置。
+
+目前 Native Messaging 部署路徑以 Windows 為主。
+
+- Windows 10/11
+- Node.js 22.22.2+
+- Chrome 或 Microsoft Edge（Chromium）
+- .NET 9 SDK/runtime（僅從 source build Native Host 時需要）
+
+```powershell
+corepack pnpm install --frozen-lockfile
+corepack pnpm run setup:windows
+```
+
+```powershell
+GAM.cmd status --json
+GAM.cmd start --json
+GAM.cmd open "My Project" --json
+GAM.cmd doctor --json
+```
+
+`GAM.cmd` 使用專用 Chromium profile，並以 idempotent 方式啟動 local Kernel。使用者只在官方 `chatgpt.com` 登入；GAM 不保存 password、MFA secret、cookie、account token，也不需要 OpenAI API key。
+
+For the complete local, source, release, and Remote Desktop Commander deployment procedure, see [Deployment Guide](https://github.com/Xalzeroph/Charterion/blob/main/docs/DEPLOYMENT.md).
 
 <!-- readme-section:capabilities -->
 ## 核心能力
@@ -136,33 +166,6 @@ GAM 支援 Parent → isolated Candidate → evidence-gated promotion。Parent �
 
 Candidate 不得 self-approve；promotion 要求 exact parent/candidate SHA、獨立 evidence，並支援 reject-preserve 與 replay/crash convergence。
 
-<!-- readme-section:quick-start -->
-## 快速開始
-
-目前 Native Messaging 部署路徑以 Windows 為主。
-
-- Windows 10/11
-- Node.js 22+
-- Chrome 或 Microsoft Edge（Chromium）
-- .NET 9 SDK/runtime（僅從 source build Native Host 時需要）
-
-```powershell
-npm install
-npm run verify:full
-npm run setup:windows
-```
-
-```powershell
-GAM.cmd status --json
-GAM.cmd start --json
-GAM.cmd open "My Project" --json
-GAM.cmd doctor --json
-```
-
-`GAM.cmd` 使用專用 Chromium profile，並以 idempotent 方式啟動 local Kernel。使用者只在官方 `chatgpt.com` 登入；GAM 不保存 password、MFA secret、cookie、account token，也不需要 OpenAI API key。
-
-For the complete local, source, release, and Remote Desktop Commander deployment procedure, see [Deployment Guide](https://github.com/Xalzeroph/Charterion/blob/main/docs/DEPLOYMENT.md).
-
 <!-- readme-section:security -->
 ## 安全邊界
 
@@ -178,16 +181,11 @@ For the complete local, source, release, and Remote Desktop Commander deployment
 <!-- readme-section:development -->
 ## 開發與驗證
 
-完整變更至少應通過 type check、architecture、unit/fault 與 smoke gate；release 另加 README i18n release gate。
+在本機建置兩個執行環境；修改功能時按需執行現有測試。
 
 ```powershell
-npm run check
-npm run check:control
-npm run check:architecture
-npm test
-npm run test:faults
-npm run verify
-npm run verify:full
+corepack pnpm run build
+corepack pnpm test
 ```
 
 <!-- readme-section:repository-layout -->
@@ -197,7 +195,7 @@ npm run verify:full
 src/            Browser extension runtime and typed policies
 control/        Deterministic Kernel, SQLite authority, RPC, leases, evidence
 native-host/    Chromium Native Messaging bridge
-scripts/        Build, verification, packaging, smoke, and Windows setup tools
+scripts/        Build, packaging, and Windows setup tools
 tests/          Browser/runtime/unit/fault tests
 docs/           Architecture and operational documentation
 ```
@@ -222,4 +220,4 @@ GAM 目前專注 `chatgpt.com` 上的 ChatGPT Web。Generic LLM API、hosted orc
 <!-- readme-section:status -->
 ## 開發狀態
 
-Charterion 仍在持續開發。Release Candidate 必須通過 repository verification、README i18n release gate，以及 evidence-based review/promotion boundary，才可視為 stable。
+Charterion 正在持續開發，已發行版本請參閱 Releases 頁面。

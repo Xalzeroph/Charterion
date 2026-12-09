@@ -1,14 +1,16 @@
-# Charterion: Open-Source Multi-Agent Engineering Control Plane for ChatGPT Web Agents
+# Charterion
 
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Chromium](https://img.shields.io/badge/Chromium-Manifest%20V3-4285F4.svg)](manifest.json)
-[![Version](https://img.shields.io/badge/version-0.5.0-2ea44f.svg)](manifest.json)
+[![Version](https://img.shields.io/badge/version-0.6.0-2ea44f.svg)](manifest.json)
 [![ChatGPT Web](https://img.shields.io/badge/target-ChatGPT%20Web-111111.svg)](https://chatgpt.com/)
-[![Latest Release](https://img.shields.io/github/v/release/Xalzeroph/Charterion?display_name=tag)](https://github.com/Xalzeroph/Charterion/releases/latest)
+[![Development releases](https://img.shields.io/badge/status-in%20development-orange.svg)](https://github.com/Xalzeroph/Charterion/releases)
 
 <!-- readme-i18n:navigation:start -->
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <strong>Español</strong> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ru.md">Русский</a></p>
 <!-- readme-i18n:navigation:end -->
+
+> **Estado de desarrollo:** Charterion sigue en desarrollo activo. Las funciones, interfaces y los procedimientos de instalación pueden cambiar. Las versiones publicadas son compilaciones de desarrollo, no versiones estables.
 
 **Un control plane de ingeniería local-first que convierte múltiples conversaciones de ChatGPT Web en una organización de Agents persistente y basada en roles.**
 
@@ -22,6 +24,34 @@
 Charterion administra varias conversaciones de ChatGPT Web como engineering Workers persistentes. Un deterministic Kernel local conserva Agent identity, proyectos, Git, leases, capabilities, evidence, reviews y recovery state. Las tabs del navegador son runtime surfaces reemplazables, no la Source of Truth del Agent.
 
 GAM está diseñado para operar como una pequeña empresa de software: los Workers trabajan en scopes aislados, los Supervisors revisan exact evidence y el Kernel impone los authority boundaries.
+
+<!-- readme-section:quick-start -->
+## Inicio rápido
+
+Para el uso habitual, comienza con la [última versión](https://github.com/Xalzeroph/Charterion/releases) y sigue la guía de despliegue. Compila desde el código fuente para desarrollar o evaluar cambios.
+
+La ruta actual de Native Messaging está orientada principalmente a Windows.
+
+- Windows 10/11
+- Node.js 22.22.2+
+- Chrome o Microsoft Edge (Chromium)
+- .NET 9 SDK/runtime solo para compilar Native Host desde source
+
+```powershell
+corepack pnpm install --frozen-lockfile
+corepack pnpm run setup:windows
+```
+
+```powershell
+GAM.cmd status --json
+GAM.cmd start --json
+GAM.cmd open "My Project" --json
+GAM.cmd doctor --json
+```
+
+`GAM.cmd` usa un Chromium profile dedicado y arranca el local Kernel de forma idempotente. El usuario inicia sesión directamente en `chatgpt.com`; GAM no guarda password, MFA secret, cookie ni account token y no requiere OpenAI API key.
+
+For the complete local, source, release, and Remote Desktop Commander deployment procedure, see [Deployment Guide](https://github.com/Xalzeroph/Charterion/blob/main/docs/DEPLOYMENT.md).
 
 <!-- readme-section:capabilities -->
 ## Capacidades principales
@@ -136,33 +166,6 @@ GAM admite Parent → isolated Candidate → evidence-gated promotion. Repo, `GA
 
 El Candidate no puede self-approve. Promotion requiere exact parent/candidate SHA y evidence independiente, con reject-preserve y replay/crash convergence.
 
-<!-- readme-section:quick-start -->
-## Inicio rápido
-
-La ruta actual de Native Messaging está orientada principalmente a Windows.
-
-- Windows 10/11
-- Node.js 22+
-- Chrome o Microsoft Edge (Chromium)
-- .NET 9 SDK/runtime solo para compilar Native Host desde source
-
-```powershell
-npm install
-npm run verify:full
-npm run setup:windows
-```
-
-```powershell
-GAM.cmd status --json
-GAM.cmd start --json
-GAM.cmd open "My Project" --json
-GAM.cmd doctor --json
-```
-
-`GAM.cmd` usa un Chromium profile dedicado y arranca el local Kernel de forma idempotente. El usuario inicia sesión directamente en `chatgpt.com`; GAM no guarda password, MFA secret, cookie ni account token y no requiere OpenAI API key.
-
-For the complete local, source, release, and Remote Desktop Commander deployment procedure, see [Deployment Guide](https://github.com/Xalzeroph/Charterion/blob/main/docs/DEPLOYMENT.md).
-
 <!-- readme-section:security -->
 ## Límites de seguridad
 
@@ -178,16 +181,11 @@ For the complete local, source, release, and Remote Desktop Commander deployment
 <!-- readme-section:development -->
 ## Desarrollo y verificación
 
-Los cambios deben pasar type check, architecture, unit/fault y smoke gates; los releases añaden el README i18n release gate.
+Compila ambos entornos localmente y ejecuta las pruebas existentes cuando cambies el comportamiento.
 
 ```powershell
-npm run check
-npm run check:control
-npm run check:architecture
-npm test
-npm run test:faults
-npm run verify
-npm run verify:full
+corepack pnpm run build
+corepack pnpm test
 ```
 
 <!-- readme-section:repository-layout -->
@@ -197,7 +195,7 @@ npm run verify:full
 src/            Browser extension runtime and typed policies
 control/        Deterministic Kernel, SQLite authority, RPC, leases, evidence
 native-host/    Chromium Native Messaging bridge
-scripts/        Build, verification, packaging, smoke, and Windows setup tools
+scripts/        Build, packaging, and Windows setup tools
 tests/          Browser/runtime/unit/fault tests
 docs/           Architecture and operational documentation
 ```
@@ -222,4 +220,4 @@ Este proyecto usa [Apache-2.0](LICENSE) e incluye [NOTICE](NOTICE) y [Third-Part
 <!-- readme-section:status -->
 ## Estado de desarrollo
 
-Charterion está en active development. Un Release Candidate solo se considera stable tras superar repository verification, README i18n release gate y evidence-based review/promotion boundaries.
+Charterion está en desarrollo activo. Consulta la página de versiones disponibles.

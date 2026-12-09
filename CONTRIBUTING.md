@@ -12,14 +12,15 @@ Thank you for helping improve Charterion. The project favors small, reviewable c
 ## Development setup
 
 ```powershell
-npm ci
-npm run verify
+corepack pnpm install --frozen-lockfile
+corepack pnpm run build
+corepack pnpm test
 ```
 
-The current supported development path is Windows 10/11 with Node.js 22+, Chrome or Edge, and .NET 9 for Native Host work.
+The current supported development path is Windows 10/11 with Node.js 22.22.2+, Chrome or Edge, and .NET 9 for Native Host work.
 
 ## Pull requests
 
 A good pull request should explain the problem, the design choice, the affected authority boundary, and the evidence used to validate the change.
 
-Prefer one coherent change per pull request. Add or update tests for behavior changes, and update documentation when public behavior changes.
+Prefer one coherent change per pull request. Test changed behavior directly, and update documentation when public behavior changes.

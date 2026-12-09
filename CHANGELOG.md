@@ -2,6 +2,16 @@
 
 All notable public releases of Charterion are documented here.
 
+## v0.6.0 - 2026-12-09
+
+Development release.
+
+- Adopt pnpm with a single lockfile and a project Node version.
+- Consolidate extension and control-plane compilation, compressed packaging, and Windows setup.
+- Remove redundant build verification, repeated CI jobs, and generated evidence artifacts.
+- Incrementally update the agent, task, and message views; preserve editing state and prevent duplicate actions.
+- Improve onboarding, responsive layout, and all ten localized READMEs.
+
 ## v0.5.0 — 2026-08-31
 
 ### Highlights
